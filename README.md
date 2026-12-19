@@ -139,7 +139,9 @@ py -3 -m venv .venv
 
 ### 从网页发起任务
 
-[样例配置](config/website.sample.json)默认只允许本机访问。看报告无需配置执行模型。要在网页上发起研究或管理调度，请让 Agent 按[网站说明](src/website/README.md)配置本机 `config/website.json` 中的执行模型或调度连接，更新配置快照并重启相关服务。
+[样例配置](config/website.sample.json)默认只允许本机访问。只看报告无需安装 `codex-agent-run` 或配置执行模型。
+
+要从网页发起研究，请先按 [code-is-cheap](https://github.com/noho/code-is-cheap) 的说明安装 `codex-agent-run` 及配套工具，再按[网站说明](src/website/README.md#启用临时执行-agent)在本机 `config/website.json` 中设置 `execution.provider`。如需管理定时任务，另行配置调度连接。配置完成后，请让 Agent 更新配置快照并重启相关服务。
 
 - 在“股票列表”选择“下载财报”“译稿与季度总结”或“梳理跨季度脉络”。点“执行协议”还能选择财务数据提取或公司定性分析。在“执行记录”点“查看”核对结果，点“补充 / 继续”追加要求。
 - 在“公司活动”勾选缺篇或旧版，点“制作所选”，核对场次后提交[双语网页任务](handbook/活动双语译稿与网页.md#从累计清单选篇)。完成后刷新页面，点“阅读”或“双语报告库”。有配对录音时，可以从译稿跳转回听。
@@ -345,7 +347,7 @@ py -3 -m venv .venv
 - 识别扫描件时，**OCR** 默认使用跨平台 Tesseract。在 macOS 上也可以选择 Apple Vision。Linux／Windows 分支已做模拟测试，尚未进行这两个系统的实机验收。
 - 只有 macOS 支持 **iMessage** 通知。启用前请核对本机接口和权限。关闭通知不影响研究和交付。
 - 执行**巡查与指导**时，Codex 通信是可选项。现有工具支持 Codex App Server／CLI。如需在其他 Agent 中发送巡查消息和提醒，需自行移植相应的通信功能。
-- **定时调度和网站执行任务**仍依赖 Codex。在其他 Agent 中使用这两项功能也需自行移植。
+- **定时调度和网站执行任务**仍依赖 Codex。从网页发起研究还需要 [code-is-cheap](https://github.com/noho/code-is-cheap) 提供的 `codex-agent-run`。在其他 Agent 中使用这两项功能也需自行移植。
 - 启动**投研网站**需要 macOS Seatbelt。多个研究任务依赖 Unix 文件锁 `fcntl.flock`，目前无法在原生 Windows 上运行。在其他平台使用这些功能需自行移植相应的沙箱或文件锁机制，可请 Agent 协助。
 
 文档中 `.venv/bin/python` 是 macOS／Linux 路径。Windows 上按实际虚拟环境替换为 `.\.venv\Scripts\python.exe`。替换解释器路径不会消除上述平台差异。

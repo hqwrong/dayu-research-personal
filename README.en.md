@@ -139,7 +139,9 @@ Follow handbook/财报电话会议.md for company xxx. Summarize the earnings ca
 
 ### Start tasks from the website
 
-The [sample configuration](config/website.sample.json) limits access to this computer. Reading reports requires no execution model. To start research or manage scheduled tasks from the website, ask the agent to follow the [website guide](src/website/README.md), configure the execution model or scheduler connection in `config/website.json`, rebuild the configuration snapshot and restart the affected services.
+The [sample configuration](config/website.sample.json) limits access to this computer. You can read reports without installing `codex-agent-run` or configuring an execution model.
+
+To start research from the website, first follow the [code-is-cheap](https://github.com/noho/code-is-cheap) instructions to install `codex-agent-run` and its supporting tools. Then follow the [website guide](src/website/README.md#启用临时执行-agent) to set `execution.provider` in your local `config/website.json`. To manage scheduled tasks, configure the scheduler connection separately. After configuration, ask the agent to rebuild the configuration snapshot and restart the affected services.
 
 - In **Stocks**, choose **下载财报** to download filings, **译稿与季度总结** for a translated transcript and quarterly summary, or **梳理跨季度脉络** to compare calls. **执行协议** also offers data extraction and qualitative research. In **Execution history** (执行记录), choose **查看** to review results or **补充 / 继续** to add instructions.
 - In **Company events**, select missing or outdated pages, choose **制作所选**, confirm the sessions and submit the [bilingual page task](handbook/活动双语译稿与网页.md#从累计清单选篇). Refresh the page when it finishes and choose **阅读** or **双语报告库**. Jump from a transcript to the matching recording when available.
@@ -345,7 +347,7 @@ To install Chromium, run the following command.
 - For **OCR**, use the default Tesseract engine or select Apple Vision on macOS. Linux / Windows branches have been tested with simulated platforms, but have not been validated on actual Linux / Windows installations.
 - To receive **iMessage** notifications, use macOS and verify local permissions and access first. You can complete research and receive reports with notifications disabled.
 - For **patrol and guidance**, Codex communication is optional. The tools support Codex App Server and CLI. To send patrol messages and reminders through another agent, you’ll need to port the communication features.
-- **Scheduled tasks and tasks launched from the website** still depend on Codex. You’ll need to port those features as well to use them with another agent.
+- **Scheduled tasks and tasks launched from the website** still depend on Codex. Starting research from the website also requires `codex-agent-run` from [code-is-cheap](https://github.com/noho/code-is-cheap). To use scheduling and website task execution with another agent, you’ll need to port those features.
 - Running the **research website** requires macOS Seatbelt. Several research tasks use Unix file locks (`fcntl.flock`) and cannot run on native Windows. To use these features on unsupported platforms, you’ll need to port the relevant sandbox or file locking code. An agent can help with the port.
 
 The `.venv/bin/python` path in the documentation is for macOS / Linux. On Windows, use the actual virtual-environment interpreter, usually `.\.venv\Scripts\python.exe`. Changing the interpreter path does not remove the platform limitations above.
