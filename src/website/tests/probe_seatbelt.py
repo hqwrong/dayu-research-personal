@@ -21,6 +21,7 @@ from urllib.error import HTTPError
 from websockets.sync.server import unix_serve
 from websockets.exceptions import ConnectionClosed
 
+from src.research_tools.browser_runtime import check_browser_launch, launch_chromium
 from src.website.launch import install
 from src.website.tests.helpers import fixture
 
@@ -31,6 +32,8 @@ def main():
     parser.add_argument('--browser', action='store_true', help='Use a fresh headless Chrome profile on synthetic data for UI QA.')
     parser.add_argument('--lan-host', type=IPv4Address, help='This Mac IPv4 LAN address; test wildcard bind and insecure-context browser behavior.')
     args=parser.parse_args()
+    if args.browser:
+        check_browser_launch()
     args.output.mkdir(parents=True,exist_ok=False)
     temp,settings=fixture()
     root=settings.root
@@ -221,7 +224,7 @@ def main():
                     try:
                         from playwright.sync_api import sync_playwright
                         with sync_playwright() as playwright:
-                            browser=playwright.chromium.launch(channel='chrome',headless=True,timeout=12000,args=['--no-proxy-server'])
+                            browser=launch_chromium(playwright,channel='chrome',headless=True,timeout=12000,args=['--no-proxy-server'])
                             try:
                                 page=browser.new_page(viewport={'width':1440,'height':1000})
                                 page.goto(base+'/login');page.get_by_label('用户名',exact=True).fill('user');page.get_by_label('密码',exact=True).fill('SYNTHETIC_ONLY_PASSWORD')

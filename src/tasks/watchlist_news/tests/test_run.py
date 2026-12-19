@@ -826,7 +826,8 @@ class TaskTests(unittest.TestCase):
                 return self
             async def launch(self, **kwargs):
                 raise RuntimeError('fixture launch failure')
-        with patch('playwright.async_api.async_playwright', return_value=BrowserContext()):
+        with patch('playwright.async_api.async_playwright', return_value=BrowserContext()), \
+             patch('src.research_tools.browser_runtime.restricted_browser_environment', return_value=False):
             asyncio.run(pages(run, [dict(company_id='test', key='one', url='https://example.org')], 'test'))
         attempts = read(run / 'workpapers/test_access.json')[0]['attempts']
         self.assertEqual([a['mode'] for a in attempts], ['headless', 'normal'])

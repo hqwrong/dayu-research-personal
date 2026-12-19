@@ -13,6 +13,14 @@ from urllib.parse import urljoin, urlparse
 import requests
 from bs4 import BeautifulSoup
 
+if __package__:
+    from . import browser_runtime
+else:  # Direct script invocation
+    import browser_runtime
+
+BrowserLaunchBlocked = browser_runtime.BrowserLaunchBlocked
+mach_launch_denied = browser_runtime.mach_launch_denied
+
 
 SETTINGS_PATH = Path(__file__).resolve().parents[2] / 'config' / 'setting.json'
 SETTINGS_SAMPLE = SETTINGS_PATH.with_suffix('.sample.json')
@@ -271,27 +279,21 @@ def blocked(title, text):
                ('access denied', 'just a moment', 'verify you are human', 'page not found', '安全验证', '页面不存在'))
 
 
-def mach_launch_denied(error):
-    """TargetClosedError alone also occurs on unrelated failures."""
-    message = str(error)
-    return all(token in message for token in (
-        'MachPortRendezvousServer', 'bootstrap_check_in', 'Permission denied (1100)'
-    ))
-
-
-class BrowserLaunchBlocked(RuntimeError):
-    """The local environment denied Chrome's Mach port registration."""
-
-
 class BrowserPool:
     """One lazy browser per mode for a batch; each target gets a fresh context."""
     def __init__(self):
         self.manager = self.playwright = None
         self.browsers = {}
         self.launch_blocker = None
+        self.launch_lock = asyncio.Lock()
 
     async def get(self, headless):
+        async with self.launch_lock:
+            return await self._get_or_launch(headless)
+
+    async def _get_or_launch(self, headless):
         if self.playwright is None:
+            browser_runtime.check_browser_launch()
             from playwright.async_api import async_playwright
             self.manager = async_playwright()
             self.playwright = await self.manager.__aenter__()
@@ -303,11 +305,13 @@ class BrowserPool:
             if self.launch_blocker:
                 raise BrowserLaunchBlocked(self.launch_blocker + '，本批次跳过重复启动')
             try:
-                browser = await self.playwright.chromium.launch(channel='chrome', headless=headless)
+                browser = await browser_runtime.launch_chromium(self.playwright, channel='chrome', headless=headless)
             except Exception as exc:
-                if not mach_launch_denied(exc):
+                reason = browser_runtime.launch_blocker(exc)
+                if not reason:
                     raise
-                self.launch_blocker = '本机 Chrome 启动受阻：Mach 端口注册权限被拒 (1100)'
+                self.launch_blocker = ('本机 Chrome 启动受阻：Mach 端口注册权限被拒 (1100)'
+                                       if reason == 'mach_permission_denied' else '本机 Chrome 进程在启动时崩溃')
                 raise BrowserLaunchBlocked(self.launch_blocker) from None
             self.browsers[headless] = browser
         return browser
@@ -399,6 +403,11 @@ def capture(directory, target, *, browser_run=None):
         row['error_type'] = type(exc).__name__
     result['attempts'].append(row)
     if not row['access_ok'] and not row.get('blocker') and target.get('kind') != 'json' and row['method'] == 'GET':
+        # A deferred fallback is not a page attempt, even with a custom runner.
+        try:
+            browser_runtime.check_browser_launch()
+        except BrowserLaunchBlocked as exc:
+            return {**result, 'access_ok': False, 'blocker': str(exc)}
         for headless in (True, False):
             row = (browser_run(directory, target['url'], headless) if browser_run else
                    asyncio.run(browser_capture(directory, target['url'], headless)))

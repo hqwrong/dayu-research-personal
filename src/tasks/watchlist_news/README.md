@@ -4,6 +4,8 @@
 
 启动本机 Chrome／Chromium 前（含自动回退），须按[本机浏览器启动与恢复](../../research_tools/BROWSER_RUNTIME.md)核对已验证的环境条件及浏览器复用范围。
 
+页面阶段预检受阻时，`*_lifecycle.json` 记录 `browser_preflight`。本次未启动浏览器，原尝试保持不变。在获准环境沿原 run 和原目标接续 `official` 或 `pages`，已完成的 RSS 不重做。
+
 ## 每轮调用
 
 1. 原父线程重读任务及最新配置，取实际截止时间及调度覆盖的触发身份。按[冻结触发](../scheduler/README.md#手动范围与触发时刻)传参。Cron使用 `run.py init --cutoff <固定带时区时间> --timezone <manifest.timezone> --trigger <触发时间>`；手动使用 `run.py init --cutoff <固定带时区时间> --timezone <manifest.timezone> --manual-request-id <request_id>`。同类多项重复传对应参数，混合轮同时传两类参数；至少传入一类。本任务禁止startup。纯手动的scheduled_triggers保持为空，手动ID另存manual_request_ids并沿finalize结果保留，禁止将请求时间伪造成Cron。返回本轮绝对路径，下文记为 `<run>`；父端读回run_id、run_path、cutoff及timezone，与manifest.task_context.news_run一致后派发。已成功初始化后，恢复时直接使用原路径和固定时间口径，禁止再次init、使用后来配置覆盖原轮时区或换ID绕过去重。仅初始化中断时可用完全相同参数重试init：工具先在临时目录完成快照，再发布运行目录并登记活动状态；若最后登记中断，只在原身份、输入快照、工程资产和写前状态均未变化时补登记，保留原目录及研究内容。不同状态、较新活动轮、不完整旧目录或升级前资产不自动接管，应核对原失败证据；`.init-*`残留目录不能作为业务运行使用。初始化快照当前登记身份和停用结果、公司来源表、媒体来源表 `media_sources.json`、旧覆盖状态和工程资产哈希。

@@ -14,7 +14,8 @@ from urllib.parse import urlencode, urlparse
 
 from common import capture_id, context, dt, identifier, inside, now, read, sha, timed_stage, write
 from src.tasks.append_journal import append_jsonl, read_jsonl
-from src.research_tools.capture import mach_launch_denied
+from src.research_tools.browser_runtime import (BrowserLaunchBlocked, check_browser_launch,
+                                                launch_blocker, launch_chromium)
 from schemas.file_transactions import write_bytes
 
 
@@ -391,6 +392,12 @@ async def pages(run, targets, stage, retry_failed=False, normal_only=False, head
     def record_lifecycle(row):
         lifecycle.append(dict(invocation_id=invocation, **row))
         write(lifecycle_path, lifecycle)
+    try:
+        check_browser_launch()
+    except BrowserLaunchBlocked as exc:
+        record_lifecycle(dict(event='browser_preflight', completed_at=now(), success=False,
+                              error_type=type(exc).__name__, blocker=str(exc)))
+        raise
     async with bounded_playwright(async_playwright(), record_lifecycle) as playwright:
         browsers = {}
         launch_errors = {}
@@ -405,20 +412,20 @@ async def pages(run, targets, stage, retry_failed=False, normal_only=False, head
                 row['phase'] = 'browser_launch'
                 async with launch_lock:
                     if 'blocker' in launch_errors and mode not in browsers:
-                        row.update(error_type=launch_errors['blocker'], blocker='mach_permission_denied',
-                                   browser_launch_reused_failure=True)
+                        row.update(launch_errors['blocker'], browser_launch_reused_failure=True)
                         return
                     if mode in launch_errors:
                         row.update(error_type=launch_errors[mode], browser_launch_reused_failure=True)
                         return
                     if mode not in browsers:
                         try:
-                            browsers[mode] = await playwright.chromium.launch(channel='chrome', headless=mode == 'headless')
+                            browsers[mode] = await launch_chromium(playwright, channel='chrome', headless=mode == 'headless')
                         except Exception as exc:
                             launch_errors[mode] = type(exc).__name__
-                            if mach_launch_denied(exc):
-                                launch_errors['blocker'] = type(exc).__name__
-                                row['blocker'] = 'mach_permission_denied'
+                            reason = launch_blocker(exc)
+                            if reason:
+                                launch_errors['blocker'] = dict(error_type=type(exc).__name__, blocker=reason)
+                                row['blocker'] = reason
                             raise
                 row['phase'] = 'new_page'
                 page = await browsers[mode].new_page()

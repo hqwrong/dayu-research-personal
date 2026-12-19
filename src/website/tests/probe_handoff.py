@@ -8,6 +8,7 @@ from pathlib import Path
 from fastapi.testclient import TestClient
 from playwright.sync_api import sync_playwright
 
+from src.research_tools.browser_runtime import check_browser_launch, launch_chromium
 from src.website.app import create_app
 from src.website.auth import AuthStore
 from src.website.tests.helpers import ScopeClient, fixture, register
@@ -190,6 +191,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', type=Path, required=True)
     args = parser.parse_args()
+    check_browser_launch()
     args.output.mkdir(parents=True, exist_ok=False)
     records = []
     def check(name, value):
@@ -214,7 +216,7 @@ def main():
         with TestClient(create_app(settings, auth, broker), base_url='http://127.0.0.1:8765', client=('127.0.0.1', 50000)) as client:
             assert client.post('/login', json={'username': 'user', 'password': 'SYNTHETIC-ONLY'}, headers={'Origin': 'http://127.0.0.1:8765'}).status_code == 200
             with sync_playwright() as playwright:
-                browser = playwright.chromium.launch(channel='chrome', headless=True, args=['--no-proxy-server'])
+                browser = launch_chromium(playwright, channel='chrome', headless=True, args=['--no-proxy-server'])
                 try:
                     page = browser.new_page(viewport={'width': 1440, 'height': 1000})
                     errors = []

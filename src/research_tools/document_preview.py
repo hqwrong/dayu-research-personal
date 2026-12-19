@@ -16,6 +16,7 @@ from playwright.sync_api import sync_playwright
 from .artifacts import (new_workpaper_directory, read_bytes_checked, sha256_bytes,
                         write_bytes_new, write_json_new)
 from .documents import render_markdown_html
+from .browser_runtime import check_browser_launch, launch_chromium
 
 
 CSS = """body{margin:24px;font:16px/1.6 sans-serif;color:#171717}
@@ -118,6 +119,7 @@ def preview_documents(inputs, output_dir, *, width=1280, height=960, details="bo
         raise ValueError("Invalid details state or timeout")
     if any(type(n) is not int or n < 0 for n in screenshot_sections):
         raise ValueError("Screenshot section indices must be nonnegative integers")
+    check_browser_launch()
     output = new_workpaper_directory(output_dir)
     report = {"tool": "research_tools.document_preview", "maturity": "trial_candidate",
               "scope": "mechanical_layout_diagnostics_only", "visual_review": "pending",
@@ -132,7 +134,7 @@ def preview_documents(inputs, output_dir, *, width=1280, height=960, details="bo
                   "This preview CSS/browser is not the final client; manual visual and source checks remain pending."]}
     states = ["default", "expanded"] if details == "both" else [details]
     with sync_playwright() as playwright:
-        browser = playwright.chromium.launch(**({"channel": channel} if channel else {}))
+        browser = launch_chromium(playwright, **({"channel": channel} if channel else {}))
         try:
             report["browser_version"] = browser.version
             context = browser.new_context(viewport={"width": width, "height": height},

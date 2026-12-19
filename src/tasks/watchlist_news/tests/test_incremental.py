@@ -284,9 +284,6 @@ class IncrementalTests(unittest.TestCase):
         run = self.init()
         path = self.root / 'shared-root/src/tasks/append_journal.py'
         path.parent.mkdir(parents=True)
-        capture = self.root / 'shared-root/src/research_tools/capture.py'
-        capture.parent.mkdir(parents=True)
-        capture.write_text('# shared capture')
         with patch.object(common, 'ROOT', self.root / 'shared-root'):
             path.write_text('# journal version one')
             with timed_stage(run, 'first'):
@@ -298,6 +295,7 @@ class IncrementalTests(unittest.TestCase):
             second = read_jsonl(run / 'workpapers/stages.jsonl')[2]['assets']
         self.assertNotEqual(first['src/tasks/append_journal.py'], second['src/tasks/append_journal.py'])
         self.assertEqual(second['src/tasks/append_journal.py'], sha(path))
+        self.assertIn('src/research_tools/browser_runtime.py', second)
 
     def test_collect_overlaps_and_waits_for_both_stages_on_error(self):
         run = self.init()

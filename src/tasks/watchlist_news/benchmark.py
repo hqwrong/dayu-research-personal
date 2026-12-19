@@ -122,7 +122,9 @@ def benchmark(output, repeats=3, baseline=None):
                 await asyncio.sleep((0.018 if page.mode == 'headless' else 0.035) if legacy_wait else 0.008)
                 return dict(selected=True, stable=True, semantic_review_required=True)
             tick = time.monotonic()
-            with patch('playwright.async_api.async_playwright', return_value=fixture), patch('collect.wait_ready', side_effect=ready):
+            with patch('playwright.async_api.async_playwright', return_value=fixture), \
+                 patch('src.research_tools.browser_runtime.restricted_browser_environment', return_value=False), \
+                 patch('collect.wait_ready', side_effect=ready):
                 asyncio.run(collect.pages(run, targets, 'fixture', headless_workers=workers, normal_workers=1))
             duration = time.monotonic()-tick
             accesses = read(run / 'workpapers/fixture_access.json')

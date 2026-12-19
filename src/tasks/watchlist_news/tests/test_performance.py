@@ -20,6 +20,7 @@ from fake_browser import BrowserFixture, ready_fixture
 
 class PerformanceTests(unittest.TestCase):
     def setUp(self):
+        self.enterContext(patch('src.research_tools.browser_runtime.restricted_browser_environment', return_value=False))
         self.tmp = tempfile.TemporaryDirectory()
         self.addCleanup(self.tmp.cleanup)
         self.root = Path(self.tmp.name).resolve()
@@ -57,13 +58,33 @@ class PerformanceTests(unittest.TestCase):
                 published_raw='2026-10-27T07:00:00+08:00', quote_raw='Fixture original quotation.', locator='正文第3行',
                 body_lines=[3, 3], date_evidence=dict(path=cap['path'], quote_raw='2026-10-27T07:00:00+08:00'))])], exclusions=[])
 
-    def test_permission_denial_stops_batch_launches_only_when_confirmed(self):
+    def test_preflight_preserves_pending_targets_for_same_run(self):
+        target = self.target('deferred')
+        fixture = BrowserFixture()
+        with patch('playwright.async_api.async_playwright', return_value=fixture) as factory:
+            with patch('src.research_tools.browser_runtime.restricted_browser_environment', return_value=True):
+                with self.assertRaises(collect.BrowserLaunchBlocked):
+                    asyncio.run(collect.pages(self.run, [target], 'pending'))
+            factory.assert_not_called()
+            root = self.run / 'workpapers'
+            self.assertFalse((root / 'pending_access.json').exists())
+            self.assertEqual(read(root / 'pending_lifecycle.json')[0]['event'], 'browser_preflight')
+            with patch('collect.wait_ready', side_effect=ready_fixture):
+                asyncio.run(collect.pages(self.run, [target], 'pending'))
+            self.assertEqual(fixture.launches, ['headless'])
+            self.assertTrue(read(root / 'pending_access.json')[0]['success'])
+
+    def test_launch_blocker_stops_batch_without_misclassifying_page_errors(self):
         class FailedLaunch(BrowserFixture):
             async def launch(self, **kwargs):
                 self.launches.append(kwargs['headless'])
                 raise RuntimeError(self.message)
         denied = 'MachPortRendezvousServer bootstrap_check_in Permission denied (1100)'
-        for stage, message, attempts in [('denied', denied, [True]), ('other', 'TargetClosedError', [True, False])]:
+        for stage, message, attempts, blocker in (
+            ('denied', denied, [True], 'mach_permission_denied'),
+            ('crashed', 'process did exit: signal=SIGTRAP', [True], 'browser_launch_crash'),
+            ('other', 'TargetClosedError', [True, False], None),
+        ):
             fixture = FailedLaunch()
             fixture.message = message
             with patch('playwright.async_api.async_playwright', return_value=fixture):
@@ -71,6 +92,7 @@ class PerformanceTests(unittest.TestCase):
             self.assertEqual(fixture.launches, attempts)
             rows = read(self.run / f'workpapers/{stage}_access.json')
             self.assertTrue(all(row['complete'] and not row['success'] for row in rows))
+            self.assertEqual({row['attempts'][0].get('blocker') for row in rows}, {blocker})
             self.assertEqual([len(r['attempts']) for r in rows], [len(attempts)] * 2)
 
     def test_bounded_concurrency_fallback_failures_and_attempt_timing(self):

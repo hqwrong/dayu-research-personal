@@ -190,6 +190,7 @@ class CaptureTests(unittest.TestCase):
                 self.assertEqual(bool(row.get('blocker')), blocked)
         asyncio.run(check())
 
+    @patch('src.research_tools.browser_runtime.restricted_browser_environment', lambda: False)
     def test_browser_sec_redirect_is_identified_or_blocked_before_send(self):
         for headless in (True, False):
             for agent in ('Research test@example.com', ''):
@@ -274,6 +275,7 @@ class CaptureTests(unittest.TestCase):
             self.assertEqual(result['blocker'], 'SEC_USER_AGENT缺失')
             self.assertFalse(result['access_ok'])
 
+    @patch('src.research_tools.browser_runtime.restricted_browser_environment', lambda: False)
     def test_html_failure_uses_headless_then_normal_without_claiming_review(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(capture.requests.Session, 'request', side_effect=RuntimeError), patch.object(capture, 'browser_capture', new_callable=AsyncMock) as browser:
             browser.side_effect = [{'method': 'headless', 'access_ok': False}, {'method': 'normal', 'access_ok': True}]
@@ -327,6 +329,7 @@ class CaptureTests(unittest.TestCase):
                 request.assert_called_once()
                 self.assertEqual(saved, (output / 'access.json').read_bytes())
 
+    @patch('src.research_tools.browser_runtime.restricted_browser_environment', lambda: False)
     def test_mach_denial_stops_launches_but_not_http_or_resume(self):
         launch = AsyncMock(side_effect=RuntimeError(
             'TargetClosedError: bootstrap_check_in org.example.MachPortRendezvousServer.12: '
@@ -360,6 +363,25 @@ class CaptureTests(unittest.TestCase):
                 launch.assert_awaited_once_with(channel='chrome', headless=True)
                 manager.__aexit__.assert_awaited_once()
 
+    @patch('src.research_tools.browser_runtime.restricted_browser_environment', lambda: False)
+    def test_concurrent_crash_blocks_second_launch_and_mode_change(self):
+        async def fail(**options):
+            await asyncio.sleep(0)
+            raise RuntimeError('process did exit: exitCode=null, signal=SIGABRT')
+
+        async def batch():
+            launch = AsyncMock(side_effect=fail)
+            pool = capture.BrowserPool()
+            pool.playwright = SimpleNamespace(chromium=SimpleNamespace(launch=launch))
+            errors = await asyncio.gather(*(pool.get(mode) for mode in (True, True, False)), return_exceptions=True)
+            launch.assert_awaited_once()
+            for error in errors:
+                self.assertIsInstance(error, capture.BrowserLaunchBlocked)
+                self.assertIn('崩溃', str(error))
+                self.assertNotIn('Mach', str(error))
+        asyncio.run(batch())
+
+    @patch('src.research_tools.browser_runtime.restricted_browser_environment', lambda: False)
     def test_unconfirmed_launch_error_allows_normal_fallback(self):
         for message in ('TargetClosedError', 'bootstrap_check_in Permission denied (1100)',
                         'MachPortRendezvousServer bootstrap_check_in failed'):
@@ -376,6 +398,7 @@ class CaptureTests(unittest.TestCase):
                 self.assertEqual([True, False], [call.kwargs['headless'] for call in launch.await_args_list])
                 self.assertNotIn('blocker', result)
 
+    @patch('src.research_tools.browser_runtime.restricted_browser_environment', lambda: False)
     def test_batch_reuses_each_mode_but_isolates_and_guards_each_page(self):
         pages, browsers = [], {}
         async def launch(**kwargs):
@@ -429,6 +452,7 @@ class CaptureTests(unittest.TestCase):
                 self.assertEqual(2, launcher.await_count)
                 manager.__aenter__.assert_awaited_once()
 
+    @patch('src.research_tools.browser_runtime.restricted_browser_environment', lambda: False)
     def test_cleanup_failure_preserves_saved_capture_without_normal_retry(self):
         page = SimpleNamespace(
             context=SimpleNamespace(new_cdp_session=AsyncMock(return_value=SimpleNamespace(

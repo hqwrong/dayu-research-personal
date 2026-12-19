@@ -20,6 +20,7 @@ from playwright.sync_api import sync_playwright
 
 from .artifacts import (new_workpaper_directory, read_bytes_checked, read_json_checked,
                         sha256_bytes, write_bytes_new, write_json_new)
+from .browser_runtime import check_browser_launch, launch_chromium
 
 
 def _text(value):
@@ -158,11 +159,12 @@ def render_evidence(input_path, plans, output_dir, *, expected_sha256=None,
     if encoding is not None:
         encoding = codecs.lookup(encoding).name
     raw, source = read_bytes_checked(input_path, expected_sha256)
+    check_browser_launch()
     output = new_workpaper_directory(output_dir)
     blocked, results = [], []
     url = "http://source.invalid/document"
     with sync_playwright() as pw:
-        browser = pw.chromium.launch(headless=True, channel=channel)
+        browser = launch_chromium(pw, headless=True, channel=channel)
         try:
             context = browser.new_context(viewport={"width": width, "height": height},
                                           device_scale_factor=scale, java_script_enabled=False,

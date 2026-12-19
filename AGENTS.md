@@ -19,6 +19,8 @@
 
 执行任务缺少必要依赖时，已授权直接安装所需的软件包、命令行工具或运行组件（如 PDF、HTML 的读取、解析和渲染工具）。
 
+启动本机 Chrome／Chromium 前，按[本机浏览器启动与恢复](src/research_tools/BROWSER_RUNTIME.md)选择获准环境。采集、预览、截图和测试使用固定工具，临时脚本也须经 `src.research_tools.browser_runtime.launch_chromium` 启动。禁止在已知受限的环境试启动，包括无头模式和自动回退。
+
 Python 任务优先使用项目根目录的 `.venv/bin/python`；环境缺失时，在项目根目录执行 `python3 -m venv .venv`，再用 `.venv/bin/python -m pip install -r requirements.txt` 安装公共依赖。新增公共 Python 依赖时同步更新根目录 `requirements.txt`。仅在依赖版本冲突时建立任务独立虚拟环境。其他工具优先复用已有安装，新增组件优先安装到项目局部环境。
 
 ## 最小化原则
