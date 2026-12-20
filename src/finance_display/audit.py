@@ -1,6 +1,7 @@
 """One linear arithmetic/provenance pass over the live worksheet, not a replay."""
 from collections import Counter
 from decimal import Decimal,localcontext
+from .model import base_scale
 
 
 def check_worksheet_arithmetic(cells, check):
@@ -43,7 +44,7 @@ def inspect(g,table,series):
             for e in cell['sources']:
                 source=table.evidence[e];raw=source.get('raw',{});context=source.get('context',{})
                 if raw.get('kind')=='decimal' and context.get('scale') is not None:
-                    q.append(Decimal(10)**Decimal(raw['decimal']).as_tuple().exponent*Decimal(context['scale']))
+                    q.append(Decimal(10)**Decimal(raw['decimal']).as_tuple().exponent*Decimal(base_scale(context['scale'],context.get('unit'))))
             if q:return max(q)
         c=cell.get('calculation') or {};ops=c.get('operands',[])
         ids=[o if isinstance(o,str) else o.get('reference') for o in ops]

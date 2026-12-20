@@ -1,7 +1,7 @@
 """Choose one monetary scale per currency; keep nonmonetary units separate."""
 from decimal import Decimal
 from functools import lru_cache
-from .model import decimal
+from .model import decimal, unit_magnitude
 
 PREFIX = {Decimal('1'):'',Decimal('1000'):'千',Decimal('10000'):'万',
           Decimal('1000000'):'百万',Decimal('100000000'):'亿',Decimal('1000000000'):'十亿',Decimal('1000000000000'):'万亿'}
@@ -34,6 +34,7 @@ def assign(table, pages, money_scale=None, statement_units=None):
             scale = numeric_scale(context.get('scale'))
             if scale is None or not source.get('record_id'):
                 continue
+            scale = scale * unit_magnitude(context.get('unit'))
             unit, currency = cell['unit'], context.get('currency')
             if currency and unit=='money' and cell.get('currency')==currency:
                 merge({('money',currency):scale})
