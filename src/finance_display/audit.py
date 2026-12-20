@@ -63,7 +63,7 @@ def inspect(g,table,series):
             evidence=[table.evidence[x] for x in cell['sources']]
             check(any(x.get('record_id')==record['id'] and x.get('source_id')==source['id'] for x in evidence),'source_identity',bid)
             if raw['kind']=='decimal' and cell['value'] is not None:
-                expected=Decimal(raw['decimal'])*Decimal(context['scale'])
+                expected=Decimal(raw['decimal'])*base_scale(context['scale'],context.get('unit'))
                 if str(context['unit']).strip().casefold() in ('%','％','percent','percentage','百分比'):expected/=100
                 if bid in g.growth_bindings:
                     selected=next(c for c in b['candidates'] if c['record_id']==record['id'])
