@@ -400,6 +400,8 @@ def _check_context(company, documents, hashes, review, normalize_review, plan, *
             or digest(hashes) != plan['files_sha256']):
         raise ValueError('局部更正的完整集合或资格清单与预验不符')
     _read_candidate(plan['dependency_review'])
+    for spec in plan.get('remediation_evidence', ()):
+        _read_candidate(spec)
     if 'reference_ledger' in plan:
         publication_batch.check_reference(root, plan, _read_candidate)
     bundles = [(k, v) for k, v in documents.items() if k.startswith(company + '/')]

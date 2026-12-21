@@ -315,3 +315,164 @@ class BatchCorrection(unittest.TestCase):
         with self.assertRaises(ValueError):
             pub.publish(*args, files, self.checks, raw_review=update['raw_review'])
         self.assertEqual('pending', pub.load_record(self.control, self.company)['status'])
+
+
+class RemediationTests(unittest.TestCase):
+    company, raw, notes, norm = (BatchCorrection.company, BatchCorrection.raw,
+                                 BatchCorrection.notes, BatchCorrection.norm)
+    checks, approval = BatchCorrection.checks, BatchCorrection.approval
+    setUp, write, begin = BatchCorrection.setUp, BatchCorrection.write, BatchCorrection.begin
+    reject, publish = BatchCorrection.reject, BatchCorrection.publish
+
+    def remedy(self, *, edit=None, alter=None, status='batch_remediation'):
+        folder = self.base / '交审包' / self.company
+        self.approval = str(self.base / '批准与范围.json')
+        packet, notes = copy.deepcopy((self.packet, self.note))
+        package, _, nr = context.fictional_inputs()
+        old = self.packet['records'][-2]
+        row, target = packet['records'][-2], packet['records'][0]
+        i, linked = row['id'], target['id']
+        row.update(label='虚构上年数', value=dict(kind='decimal', decimal='1000', raw='1,000'))
+        note = notes['notes'][0]
+        note.update(summary='核实后仅对虚构上年数适用', record_ids=[i])
+        n = package['records'][0]
+        original = copy.deepcopy(n)
+        j = n['id']
+        n.update(fact_status='gap', amount=None, direction=None, note=n['note'] + ' 未分摊',
+                 execution=dict(status='unavailable', reason='unallocated', detail='未分摊'))
+        if alter:
+            alter(row, note, n)
+        raw = self.write(self.base / 'raw', packet)
+        notes['covered_sources'][0]['content_sha256'] = raw['sha256']
+        replacements = {self.raw: raw, self.notes: self.write(self.base / 'notes', notes),
+                        self.norm: self.write(self.base / 'norm', package)}
+        rr = review_for([dict(packet, records=[row, target])], notes)
+        for entry in rr['records']:
+            entry['approval_ref'] = self.approval
+        nr['records'] = [dict(nr['records'][0], category='adjust_gap', record_sha256=digest(n),
+                              approval_ref=self.approval)]
+        br = dict(fields={i: ['label', 'value']}, additions={}, withdrawals={}, notes={'N1': digest(note)})
+        detail = dict(before=old, after=row, before_sha256=raw_digest(packet, old),
+                      after_sha256=raw_digest(packet, row), file=self.raw, index=len(packet['records']) - 2,
+                      cases=['1'], why='1200为本年，上年应为1000', basis='虚构年报第8页')
+        pair = dict(file=self.raw, before=target, after_sha256=raw_digest(packet, target))
+        ledger = dict(cases={'1': dict(ids=[i, j], why='虚构原因', basis='虚构核对')},
+                      sources={self.raw: dict(source=packet['source'], sha256=self.files[self.raw])},
+                      affected={i: detail}, unchanged_limitations={linked: pair},
+                      notes={'N1': dict(before=self.note['notes'][0], after=note)},
+                      normalize={j: dict(before=original, after=n)})
+        decision = dict(target=n['target_record_id'], item=n['item'], prior=original['period'], current=n['period'],
+                        basis=n['note'], sources=n['sources'], amount=n['amount'], direction=n['direction'],
+                        review=n['review_ref'], category='adjust_gap')
+        if edit:
+            edit(detail, ledger, decision, rr)
+        work = self.write(folder / '逐项依据.json', ledger)
+        judgments = self.write(folder / '判断核对.json', dict(review={j: decision}, synchronized=[j], changed_periods=[]))
+        rr['review_ref'], nr['review_ref'] = work['path'], judgments['path']
+        proof = dict(status=status, basis='虚构核对', base_transaction_id=self.old['transaction_id'],
+                     ledger=work, judgments=judgments, raw_review_sha256=digest(rr),
+                     batch_review_sha256=digest(br), normalize_review_sha256=digest(nr))
+        return dict(base_transaction_id=self.old['transaction_id'], raw_review=rr, normalize_review=nr,
+                    replacements=replacements, batch_review=br,
+                    dependency_review=self.write(self.base / 'proof', proof))
+
+    def test_remediation_rebind_and_unallocated(self):
+        self.reject(self.remedy(status='batch_correction'))
+        plan = self.publish(self.remedy())['context_update']
+        self.assertEqual((1, 2, 1), (plan['count'], plan['scoped_count'], plan['synchronized_count']))
+        self.assertEqual(len(plan['remediation_evidence']), 2)
+
+    def test_ledger_and_decision_are_required_even_with_new_digests(self):
+        for edit in (
+            lambda t, w, d, r: t.update(index=0),
+            lambda t, w, d, r: t.update(before_sha256='0' * 64),
+            lambda t, w, d, r: t.update(basis=' '),
+            lambda t, w, d, r: t.update(why='只含1200'),
+            lambda t, w, d, r: w.update(unchanged_limitations={}),
+            lambda t, w, d, r: w.update(notes={}),
+            lambda t, w, d, r: w.update(normalize={}),
+            lambda t, w, d, r: d.update(basis='另一份意见'),
+            lambda t, w, d, r: r['records'].pop(),
+        ):
+            with self.subTest(line=edit.__code__.co_firstlineno):
+                self.reject(self.remedy(edit=edit))
+
+    def test_even_declared_edits_cannot_change_research_or_data_identity(self):
+        for alter in (
+            lambda r, nt, n: r['value'].update(raw='998', decimal='998'),
+            lambda r, nt, n: nt.update(scope='范围', selection={}),
+            lambda r, nt, n: nt.update(freeze=True),
+            lambda r, nt, n: n.update(adjust=False),
+            lambda r, nt, n: n.update(note='改写原有判断'),
+            lambda r, nt, n: n.update(item='另一科目'),
+            lambda r, nt, n: n['execution'].update(reason='unquantified'),
+        ):
+            with self.subTest(line=alter.__code__.co_firstlineno):
+                self.reject(self.remedy(alter=alter))
+
+    def test_remediation_requires_same_ledger_bytes_on_save(self):
+        from pathlib import Path
+        update = self.remedy()
+        tx = self.begin(update)
+        path = Path(update['raw_review']['review_ref'])
+        path.write_bytes(path.read_bytes() + b' ')
+        with self.assertRaisesRegex(ValueError, '指定版本不符'):
+            pub.save(self.root, self.company, tx, self.files, update['replacements'],
+                     update['raw_review'], update['normalize_review'])
+        self.assertEqual(self.files, pub.snapshot(self.root, self.company))
+
+    def test_only_withdrawn_share_bindings(self):
+        helper = pub.publication_batch.Remediation.__new__(pub.publication_batch.Remediation)
+        helper.detached = set()
+        a = copy.deepcopy(self.note['notes'][0])
+        one, two = a['record_ids'][0], self.packet['records'][1]['id']
+        a.update(record_ids=[one, two], share_basis=dict(bindings=[dict(record_id=i) for i in (one, two)],
+                                                         events=[dict(id='E1')]))
+        b = copy.deepcopy(a)
+        b['record_ids'].pop()
+        b['share_basis']['bindings'].pop()
+        self.assertEqual(helper.note(a, b, {two}), set())
+        with self.assertRaises(ValueError):
+            helper.note(a, b, set())
+        b['share_basis']['events'].clear()
+        with self.assertRaises(ValueError):
+            helper.note(a, b, {two})
+
+    def test_only_sources_detached_from_note_may_be_pruned(self):
+        helper = pub.publication_batch.Remediation.__new__(pub.publication_batch.Remediation)
+        package, _, _ = context.fictional_inputs()
+        a = package['records'][0]
+        b = copy.deepcopy(a)
+        target = a['target_record_id']
+        other = package['records'][1]['target_record_id']
+        a['sources'].append(dict(a['sources'][0], locator=other))
+        helper.detached = {other}
+        i = a['id']
+        helper.ledger = dict(normalize={i: dict(before=a, after=b)})
+        helper.case_ids, helper.synced, helper.periods = {i}, set(), set()
+        decision = dict(target=target, item=b['item'], prior=a['period'], current=b['period'],
+                        basis=b['note'], sources=b['sources'], amount=b['amount'], direction=b['direction'],
+                        review=b['review_ref'], category='adjust_complete')
+        helper.decisions = dict(review={i: decision})
+        self.assertTrue(helper.judgment(a, b, {target}))
+        with self.assertRaises(ValueError):
+            helper.judgment(a, b, {target, other})
+        helper.detached.clear()
+        with self.assertRaises(ValueError):
+            helper.judgment(a, b, {target})
+
+    def test_punctuation_and_missing_reason_boundaries(self):
+        helper = pub.publication_batch.Remediation.__new__(pub.publication_batch.Remediation)
+        helper.case_ids, helper.ledger = {'R'}, dict(affected={'R': {}})
+        before = dict(id='R', value=dict(kind='verbatim', raw='1,100,'))
+        after = dict(id='R', value=dict(kind='decimal', raw='1,100', decimal='1100'))
+        helper.value(before, after)
+        after['value']['decimal'] = '1010'
+        with self.assertRaises(ValueError):
+            helper.value(before, after)
+        before['value'] = dict(kind='missing', raw='-', reason='not_disclosed')
+        after['value'] = dict(kind='missing', raw='-', reason='unknown', note='原文为横线')
+        helper.value(before, after)
+        after['value']['raw'] = '0'
+        with self.assertRaises(ValueError):
+            helper.value(before, after)

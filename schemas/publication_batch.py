@@ -39,7 +39,157 @@ def _value_boundary(before, after):
     raise ValueError('披露边界更正不得替换原数值')
 
 
-def _fields(old, new):
+def _documentation(value):
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (list, dict)):
+        return any(_documentation(v) for v in (value.values() if isinstance(value, dict) else value))
+    return False
+
+
+class Remediation:
+    """Require a separately hashed before/after ledger for corrections beyond ordinary batches."""
+    def __init__(self, proof, review, nr, company, approval, read_candidate):
+        self.evidence = [proof.get('ledger'), proof.get('judgments')]
+        self.ledger, self.decisions = [raw_admission.loads_json(read_candidate(s)) for s in self.evidence]
+        folder = Path(approval).parent / '交审包' / company
+        if (review['review_ref'] != str(folder / '逐项依据.json')
+                or proof['ledger']['path'] != review['review_ref']
+                or proof['judgments']['path'] != str(folder / '判断核对.json')
+                or (nr and nr['review_ref'] != proof['judgments']['path'])):
+            raise ValueError('须绑定本次批准对应的公司核查底稿')
+        if 'indirect' in proof:
+            self.evidence.append(proof['indirect'])
+        self.detached = set()
+        self.raw_ids = set()
+        self.synced = set()
+        self.periods = set()
+        self.case_ids = {i for c in self.ledger['cases'].values()
+                         if _documentation(c.get('basis')) and _documentation(c.get('why'))
+                         for i in c['ids']}
+
+    def raw(self, name, packet, candidate, file_hash):
+        rows = {r['id']: r for r in candidate['records']}
+        old = packet['records']
+        for i, item in self.ledger['affected'].items():
+            if item['file'] != name:
+                continue
+            self.raw_ids.add(i)
+            index = item['index']
+            if index is not None and (type(index) is not int or not 0 <= index < len(old)):
+                raise ValueError('原披露底稿下标无效')
+            a, b = old[index] if index is not None else None, rows.get(i)
+            if ((a or b or {}).get('id') != i or digest(a) != digest(item['before'])
+                    or digest(b) != digest(item['after'])
+                    or (raw_digest(packet, a) if a else None) != item['before_sha256']
+                    or (raw_digest(candidate, b) if b else None) != item['after_sha256']
+                    or not _documentation(item['why']) or not _documentation(item['basis'])
+                    or not any(i in self.ledger['cases'][j]['ids'] for j in item['cases'])
+                    or self.ledger['sources'][name] != dict(source=packet['source'], sha256=file_hash)):
+                raise ValueError('原披露逐项前后版本、来源或依据不符')
+
+    def value(self, old, new):
+        item = self.ledger['affected'][old['id']]
+        a, b = old['value'], new['value']
+        if old['id'] not in self.case_ids:
+            raise ValueError('值更正须逐项核实问题和依据')
+        if (a['kind'] == 'verbatim' and b['kind'] == 'decimal'
+                and a['raw'] == b['raw'] + ',' and b['raw'].replace(',', '') == b['decimal']):
+            return
+        if (a['kind'] == b['kind'] == 'missing' and a['raw'] == b['raw'] == '-'
+                and a['reason'] == 'not_disclosed' and b['reason'] == 'unknown' and _documentation(b.get('note'))):
+            return
+        if a['kind'] == b['kind'] == 'decimal' and old['label'] != new['label']:
+            text = json.dumps([item['why'], item['basis']], ensure_ascii=False).replace(',', '')
+            numbers = re.findall(r'-?\d+(?:\.\d+)?', text)
+            if (b['decimal'] in numbers and all(re.fullmatch(re.escape(v['decimal']) + r'(?:\s*億元)?',
+                                                             v['raw'].replace(',', '')) for v in (a, b))):
+                return
+        raise ValueError('原披露值更正超出逐项核实范围')
+
+    def note(self, before, note, removed):
+        if (before['category'] not in raw_admission.LIMITATIONS or before['source_ids']
+                or 'selection' in before or not before['record_ids']):
+            raise ValueError('仅准修订记录级事实限制')
+        prior, current = before['record_ids'], note['record_ids']
+        old, new = set(prior), set(current)
+        expected = dict(before)
+        if 'share_basis' in before:
+            share = before['share_basis']
+            kept = [b for b in share['bindings'] if b['record_id'] not in removed]
+            expected['share_basis'] = dict(share, bindings=kept)
+            expected['record_ids'] = [i for i in prior if i not in removed]
+        else:
+            for k in ('summary', 'scope', 'basis', 'record_ids', 'category'):
+                expected[k] = note[k]
+        if (digest(expected) != digest(note) or [i for i in prior if i in new] != [i for i in current if i in old]):
+            raise ValueError('不得改变选值、股份事件、未撤出股份绑定或其他附注字段')
+        affected = (old ^ new) - removed
+        self.detached.update(old - new - removed)
+        if (not note['summary'].startswith(before['summary']) or note['category'] != before['category']
+                or digest(note['basis']) != digest(before['basis'])):
+            affected |= new
+        if note['scope'] != before['scope'] and not new <= affected:
+            raise ValueError('更改限制适用范围须重新核定全部绑定')
+        if before['summary'] != note['summary'] and not (affected or new.intersection(self.raw_ids)):
+            raise ValueError('附注说明须对应本批核定披露')
+        return affected
+
+    def judgment(self, a, b, dependencies):
+        i = a['id']
+        if digest(self.ledger['normalize'].get(i)) != digest(dict(before=a, after=b)):
+            raise ValueError('判断前后明细不符')
+        decision = self.decisions['review'].get(i, {})
+        expected = dict(target=b['target_record_id'], item=b['item'], prior=a['period'], current=b['period'],
+                        basis=b['note'], sources=b['sources'], amount=b['amount'], direction=b['direction'],
+                        review=b['review_ref'], category=('adjust_' if b['adjust'] else 'retain_') + b['fact_status'])
+        if any(k not in decision or digest(decision[k]) != digest(v) for k, v in expected.items()):
+            raise ValueError('判断核对与变动明细不一致')
+        self.synced.add(i)
+        if digest(dict(a, period=b['period'])) == digest(b):
+            self.periods.add(i)
+            return False  # Retain the ordinary period-only controls.
+        refs = set(RAW_ID.findall(json.dumps(b, ensure_ascii=False)))
+        if i not in self.case_ids or not refs <= dependencies:
+            raise ValueError('判断修订缺少逐项核实或实际依赖')
+        if a['sources'] != b['sources']:
+            kept = [s for s in a['sources'] if not self.detached.intersection(RAW_ID.findall(json.dumps(s)))]
+            removed = set(RAW_ID.findall(json.dumps(a['sources']))) - refs
+            if (kept and removed and removed <= self.detached and not removed & dependencies
+                    and digest(dict(a, sources=kept)) == digest(b)):
+                return True
+        execution = b.get('execution') or {}
+        if (a['adjust'] is True and a['fact_status'] == 'complete' and a['amount'] and a['direction']
+                and not a.get('execution') and execution.get('status') == 'unavailable'
+                and execution.get('reason') == 'unallocated' and _documentation(execution.get('detail'))
+                and digest(dict(a, amount=None, direction=None, fact_status='gap', execution=execution,
+                                note=a['note'] + ' ' + execution['detail'])) == digest(b)):
+            return True
+        raise ValueError('判断仅允许解除误引或标记未分摊执行缺口')
+
+    def finish(self, actual, scoped, docs, nr):
+        affected = self.ledger['affected']
+        paired = self.ledger['unchanged_limitations']
+        changed = actual['fields'].keys() | actual['additions'].keys()
+        if (self.raw_ids != affected.keys() or affected.keys() != changed | actual['withdrawals'].keys()
+                or paired.keys() != scoped - changed or self.ledger['notes'].keys() != actual['notes'].keys()
+                or self.ledger['normalize'].keys() != self.synced
+                or sorted(self.synced) != self.decisions['synchronized']
+                or sorted(self.periods) != sorted(self.decisions['changed_periods'])
+                or not {r['id'] for r in (nr or {}).get('records', [])} <= self.decisions['review'].keys()):
+            raise ValueError('逐项依据范围与实际差分不符')
+        if paired:
+            files = {t['file'] for t in paired.values()}
+            for name in files:
+                packet = docs[name]
+                rows = {r['id']: r for r in packet['records']}
+                for i, t in paired.items():
+                    if t['file'] == name and (i not in rows or digest(t['before']) != digest(rows[i])
+                                              or t['after_sha256'] != raw_digest(packet, rows[i])):
+                        raise ValueError('重新核定的附注关联记录与底稿不符')
+
+
+def _fields(old, new, remedy=None):
     if digest({**old, 'context': new['context'], 'value': new['value'],
                'label': new['label']}) != digest(new):
         raise ValueError('更正不得改变记录身份、来源性质或冻结状态')
@@ -52,12 +202,15 @@ def _fields(old, new):
     if old['label'] != new['label']:
         fields.append('label')
     if digest(old['value']) != digest(new['value']):
-        _value_boundary(old['value'], new['value'])
+        if remedy:
+            remedy.value(old, new)
+        else:
+            _value_boundary(old['value'], new['value'])
         fields.append('value')
     return sorted(fields)
 
 
-def _raw_delta(old, new, actual):
+def _raw_delta(old, new, actual, remedy=None):
     frozen_records.check_update(old, new)
     if digest(dict(old, records=[])) != digest(dict(new, records=[])):
         raise ValueError('不得更换主体、来源或包元数据')
@@ -75,13 +228,13 @@ def _raw_delta(old, new, actual):
     changes = 0
     for i in remaining:
         if digest(before[i]) != digest(after[i]):
-            actual['fields'][i] = _fields(before[i], after[i])
+            actual['fields'][i] = _fields(before[i], after[i], remedy)
             changes += 1
     if not changes and before.keys() == after.keys():
         raise ValueError('不得重写无变化的原披露文件')
 
 
-def _notes_delta(old, new, actual, sources):
+def _notes_delta(old, new, actual, sources, remedy=None):
     frozen_records.check_update(old, new)
     prior, notes = old['notes'], new['notes']
     if len(notes) < len(prior) or digest(dict(old, notes=notes)) != digest(new):
@@ -98,7 +251,11 @@ def _notes_delta(old, new, actual, sources):
             continue
         if note['category'] not in raw_admission.LIMITATIONS or 'selection' in note or not ids:
             raise ValueError('仅允许逐记录事实限制及其绑定')
-        if before:
+        if remedy and digest(remedy.ledger['notes'].get(note['id'])) != digest(dict(before=before, after=note)):
+            raise ValueError('附注前后明细不符')
+        if remedy and before:
+            extra = remedy.note(before, note, removed)
+        elif before:
             retained = [i for i in before['record_ids'] if i not in removed]
             extra = ids[len(retained):]
             expected = dict(before, record_ids=retained + extra)
@@ -198,7 +355,7 @@ def _reference_delta(root, previous, approval, proof, prior, candidate, actual, 
     return affected
 
 
-def _normalize_delta(old, new, actual, review, approval):
+def _normalize_delta(old, new, actual, review, approval, remedy=None):
     """All directly affected judgments are rechecked, including quoted Raw IDs."""
     changed = actual['fields'].keys()
     removed = set(actual['withdrawals'])
@@ -214,13 +371,17 @@ def _normalize_delta(old, new, actual, review, approval):
         if refs & removed:
             raise ValueError('Normalize 仍引用撤出的原披露')
         touched = refs & changed
-        if touched:
+        modified = old is not new and digest(a) != digest(b)
+        if touched or (modified and remedy):
             affected.add(a['id'])
             entry = entries.get(a['id'])
             if (not entry or entry['approval_ref'] != approval or
                     not touched <= {d['record_id'] for d in entry['raw_dependencies']}):
                 raise ValueError('缺少与变更披露对应的 Normalize 依赖核验')
-        if old is not new and digest(a) != digest(b):
+        if modified:
+            if remedy and remedy.judgment(a, b, {d['record_id'] for d in entry['raw_dependencies']}):
+                synced += 1
+                continue
             fields = actual['fields'].get(a['target_record_id'], [])
             if ('context.period' not in fields or (a['fact_status'] != 'gap' and
                     (a['fact_status'] != 'complete' or a['adjust'] is not False)) or a['amount'] is not None
@@ -254,7 +415,7 @@ def plan(root, previous, approval, update, read_candidate, read_file):
     nr = update.get('normalize_review')
     br = update['batch_review']
     proof = raw_admission.loads_json(read_candidate(update['dependency_review']))
-    if (not isinstance(proof, dict) or proof.get('status') not in ('batch_correction', 'batch_reference')
+    if (not isinstance(proof, dict) or proof.get('status') not in ('batch_correction', 'batch_reference', 'batch_remediation')
             or not isinstance(proof.get('basis'), str) or not proof['basis'].strip()
             or proof.get('base_transaction_id') != previous['transaction_id']
             or proof.get('raw_review_sha256') != digest(review)
@@ -262,6 +423,9 @@ def plan(root, previous, approval, update, read_candidate, read_file):
             or proof.get('normalize_review_sha256') != (digest(nr) if nr is not None else None)
             or ('normalize_review' in update and (not isinstance(nr, dict) or norm not in before))):
         raise ValueError('批量更正须核定实际依赖及对应审核版本')
+    remedy = None
+    if proof['status'] == 'batch_remediation':
+        remedy = Remediation(proof, review, nr, company, approval, read_candidate)
     reference = proof['status'] == 'batch_reference'
     if reference and (set(replacements) != {notes} or nr is not None):
         raise ValueError('底稿引用更正只准替换读取附注')
@@ -279,7 +443,9 @@ def plan(root, previous, approval, update, read_candidate, read_file):
             if (sid not in reported or sid not in coverage
                     or coverage[sid]['content_sha256'] != before[name]):
                 raise ValueError('仅允许已核原披露且原覆盖匹配的来源')
-            _raw_delta(packet, candidate, actual)
+            if remedy:
+                remedy.raw(name, packet, candidate, before[name])
+            _raw_delta(packet, candidate, actual, remedy)
             coverage[sid]['content_sha256'] = spec['sha256']
         docs[name] = candidate
         hashes[name] = spec['sha256']
@@ -291,20 +457,23 @@ def plan(root, previous, approval, update, read_candidate, read_file):
     else:
         sources = {r['id']: p['source']['id'] for k, p in docs.items() if k.startswith(company + '/')
                    for r in p['records']}
-        scoped = changed | _notes_delta(prior, docs[notes], actual, sources)
+        scoped = changed | _notes_delta(prior, docs[notes], actual, sources, remedy)
     if (br != actual or not any(actual.values()) or review.get('subject_id') != prior['subject']['id']
             or {e['id'] for e in review['records']} != scoped
             or any(e['approval_ref'] != approval or e['disposition'] != 'save' for e in review['records'])):
         raise ValueError('本批实际变动、附注与逐条批准范围不符')
     synced = 0
     if norm in before:
-        synced = _normalize_delta(old_norm, docs[norm], actual, nr, approval)
+        synced = _normalize_delta(old_norm, docs[norm], actual, nr, approval, remedy)
     result = dict(base_transaction_id=previous['transaction_id'], base_files_sha256=digest(before),
                   base_raw=previous['raw_admission'], base_normalize=previous.get('normalize_admission'),
                   dependency_review=update['dependency_review'], review_sha256=digest(review),
                   files_sha256=digest(hashes), replacements=sorted(replacements),
                   batch_review_sha256=digest(br), count=len(actual['fields']), scoped_count=len(scoped),
                   added_count=len(actual['additions']), withdrawn_count=len(actual['withdrawals']))
+    if remedy:
+        remedy.finish(actual, scoped, docs, nr)
+        result['remediation_evidence'] = remedy.evidence
     if reference:
         result.update(reference_ledger=proof['ledger'], reference_approval=proof['authorization'])
     if nr is not None:
