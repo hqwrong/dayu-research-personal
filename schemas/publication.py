@@ -15,10 +15,11 @@ import uuid
 
 if __package__:
     from .file_transactions import locked, write_bytes, write_json
-    from . import publication_changes
+    from . import publication_changes, publication_batch
 else:  # Direct CLI and schema-directory tests.
     from file_transactions import locked, write_bytes, write_json
     import publication_changes
+    import publication_batch
 
 _admission_spec = importlib.util.spec_from_file_location(
     'publication_normalize_admission', Path(__file__).with_name('normalize_admission.py'))
@@ -266,6 +267,12 @@ def _period_sync(before, after, periods, review, authorization):
 
 def _context_plan(root, previous, authorization_ref, update):
     """Validate before pending. Only exact approved output bytes may follow."""
+    if isinstance(update, dict) and 'batch_review' in update:
+        plan, docs, hashes = publication_batch.plan(
+            root, previous, authorization_ref, update, _read_candidate, _load_audited_file)
+        _check_context(previous['company'], docs, hashes, update['raw_review'],
+                       update.get('normalize_review'), plan, root=root)
+        return plan
     sync = isinstance(update, dict) and 'normalize_review' in update
     disclosure = isinstance(update, dict) and 'disclosure_review' in update
     fields = {'base_transaction_id', 'replacements', 'raw_review', 'dependency_review'}
@@ -383,7 +390,7 @@ def _context_plan(root, previous, authorization_ref, update):
     return plan
 
 
-def _check_context(company, documents, hashes, review, normalize_review, plan):
+def _check_context(company, documents, hashes, review, normalize_review, plan, *, root=None):
     """Recheck the same reviewed subset and the complete file set on save and publish."""
     digest = raw_admission.digest
     sync = 'normalize_review_sha256' in plan
@@ -393,18 +400,22 @@ def _check_context(company, documents, hashes, review, normalize_review, plan):
             or digest(hashes) != plan['files_sha256']):
         raise ValueError('局部更正的完整集合或资格清单与预验不符')
     _read_candidate(plan['dependency_review'])
+    if 'reference_ledger' in plan:
+        publication_batch.check_reference(root, plan, _read_candidate)
     bundles = [(k, v) for k, v in documents.items() if k.startswith(company + '/')]
     notes = documents[f'reading_notes/{company}.json']
     prior = plan['base_raw']
+    batch = 'batch_review_sha256' in plan
     errors = raw_admission.NOTES.validate_bound_bundles(
         notes, bundles, {k: hashes[k] for k, _ in bundles},
-        reported_source_ids=prior['reported_sources'])
+        reported_source_ids=prior['reported_sources'],
+        raw_validation_session=publication_batch.PublishedStructure() if batch else None)
     if errors:
         raise ValueError('局部更正完整集合校验失败: ' + '; '.join(errors[:8]))
     ids = {e['id'] for e in review['records']}
     subset = []
     for k, p in bundles:
-        if k in plan['replacements'] or 'disclosure_review_sha256' in plan:
+        if batch or k in plan['replacements'] or 'disclosure_review_sha256' in plan:
             rows = [r for r in p['records'] if r['id'] in ids]
             if any(r['origin'] != 'source' for r in rows):
                 raise ValueError('局部更正仅适用于来源直接披露的记录')
@@ -416,18 +427,25 @@ def _check_context(company, documents, hashes, review, normalize_review, plan):
             or set(scoped['reported_sources']) != {p['source']['id'] for p in subset}):
         raise ValueError('更正记录或原披露来源角色不符')
     packets = [p for _, p in bundles]
-    if sum(len(p['records']) for p in packets) != prior['admitted_count']:
+    count = prior['admitted_count']
+    if batch:
+        count += plan['added_count'] - plan['withdrawn_count']
+    if sum(len(p['records']) for p in packets) != count:
         raise ValueError('原披露记录数量变化')
     # The new receipt covers the approved delta plus the inherited identities.
     raw = raw_admission.bind_receipt(dict(
         version=1, review_sha256=digest(plan), reported_sources=prior['reported_sources'],
-        reviewed_count=prior['admitted_count'], admitted_count=prior['admitted_count'],
+        reviewed_count=count, admitted_count=count,
         raw_sha256=raw_admission.common.raw_collection_digest(packets)), hashes)
     norm = None
     if plan['base_normalize'] is not None:
         package = documents[f'normalize/{company}.json']
         previous = plan['base_normalize']
-        if sync:
+        if batch and sync:
+            publication_batch.check_dependencies(package, bundles, normalize_review,
+                                                 prior['reported_sources'])
+            previous = dict(previous, review_sha256=digest(plan), normalize_sha256=digest(package))
+        elif sync:
             errors = normalize_admission.NORMALIZE.validate_package(package)
             if errors:
                 raise ValueError('同步改期结构无效: ' + '; '.join(errors[:8]))
@@ -586,7 +604,7 @@ def save(data_root, company, transaction_id, expected_files, replacements, raw_r
                     or expected_files.keys() != txn['before_files'].keys()):
                 raise ValueError('局部更正不得超出原计划或覆盖未知版本')
             raw_receipt, admission = _check_context(
-                company, documents, hashes, raw_review, normalize_review, plan)
+                company, documents, hashes, raw_review, normalize_review, plan, root=root)
         else:
             raw_receipt, admission = _check_collection(company, documents, hashes, raw_review, normalize_review)
         for name in replacements.keys() | set(removals):
@@ -642,7 +660,7 @@ def publish(data_root, company, transaction_id, audited_files, checks, normalize
             if record['status'] == 'pending' and record.get('context_saved') is not True:
                 raise ValueError('局部更正须先完成受控保存')
             raw_receipt, admission = _check_context(
-                company, documents, audited_files, raw_review, normalize_review, record['context_update'])
+                company, documents, audited_files, raw_review, normalize_review, record['context_update'], root=root)
         else:
             raw_receipt, admission = _check_collection(company, documents, audited_files, raw_review, normalize_review)
         if snapshot(data_root, company) != audited_files:

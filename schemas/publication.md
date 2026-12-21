@@ -72,6 +72,31 @@
 1. 按常规上下文更正步骤核对基线、批准及范围。在 `context_update` 增加本批 `normalize_review`，`replacements` 包含完整 Normalize 候选。该清单须逐条覆盖被同步的判断，分类为 `retain_complete`，批准入口与本批一致，按新原披露版本列明已确认依赖。依赖复核 `status` 为 `period_sync`，增加 `normalize_review_sha256` 绑定清单。读取附注仍仅能同步覆盖哈希。
 2. `save` 和 `publish` 均传同版本的两份资格清单。校验完整集合及变更子集的分类、内容、直接依赖和日期，未变范围沿用原发布凭证并逐项比对。发布记录增加同步数量及判断清单摘要，两份资格凭证的审核摘要均绑定对应的完整更正计划。三路验收须包括实际读回的同步判断和新目标期间。
 
+### 已发布集合的批量披露更正
+
+仅在本次逐条核对和明确授权的范围内使用。沿用原发布凭证的前提是写前 `verify` 通过、原业务文件与凭证一致、完整差分已核定。交审底稿留存原件入口、写前版本、逐项更正或撤出理由、勾稽结果、历史缺口及批准范围。逐项确认来源、数值、披露边界、单位、表列位置、比较口径、期间和依赖，包括附注、未用 ID 直接表示的依赖和下游使用限制。不得推定缺失的历史批准。需要改研究结论、选值、冻结状态、来源身份或股份事件时停用此路径。
+
+1. 常规 `begin` 的 `context_update` 含 `base_transaction_id`、`replacements`、`raw_review`、`dependency_review` 和 `batch_review`，涉及下述直接依赖时还须传 `normalize_review`。候选只能替换已发布的本公司原披露文件、读取附注以及确需同步期间的 Normalize 包。保留原包元数据和未撤出记录的顺序。依赖复核文件须写 `status=batch_correction`、原 `base_transaction_id`、实际核定依据 `basis`，并按 `admission_common.digest` 逐一绑定 `batch_review_sha256`、`raw_review_sha256` 及适用的 `normalize_review_sha256`。
+2. `batch_review` 必须逐项等于下表四项实际差分。按 ID 建对象，空项填 `{}`。每条更正或补录的完整新内容另由 `raw_review` 的 `record_sha256` 绑定。撤出和补录须分别确认误提及同源直披依据，不得挪用旧 ID。
+
+| 字段 | 每个 ID 的核定内容 |
+| --- | --- |
+| `fields` | 更正的原披露 ID 对应排序后的字段名。仅限 `label`、`value` 及 `context.` 下的 `period`、`statement`、`table`、`dimensions`、`row_headers`、`column_headers`、`source_labels`、`source_notes`、`unknowns`、`unit`、`currency`、`scale`。值更正仅限原文补全及披露边界核定。原数值须保持为相同数值、相同下界或含原数的原文，不得替换金额 |
+| `withdrawals` | 误提原披露 ID 对应写前 `raw_digest(旧包, 旧记录)`。不得留有附注或判断引用 |
+| `additions` | 在既有已核原披露来源末尾补录的新 ID 对应 `raw_digest(新包, 新记录)` |
+| `notes` | 新增或更正的附注 ID 对应完整新附注的 `digest`。原覆盖哈希随实际文件同步，其他覆盖信息不变 |
+
+3. 仅可追加逐记录事实限制，或在原限制中解除撤出项绑定、追加同范围绑定和针对本次更正的说明。新增记录级事实限制可用 `basis_change` 标明变更前后口径、生效期间、历史重列和可比范围。不得修改原附注的口径变更说明。保留原文、既有有效绑定和选值。股份绑定须按记录追加顺序同步列出，沿用该附注已核的同种 `measure` 和相同的 `reflected_event_ids` 列表，允许空数组，禁止 `null`。无事件时可追加未反映事件的普通股股数。不得改动原股份事件或原股份绑定。
+4. `raw_review` 逐条覆盖更正、补录及新增限制绑定的去重记录，核定 `uncontested` 或 `use_limited`，绑定所有适用的限制版本。只撤出时仍传原主体清单，`records` 和 `source_roles` 分别为空数组和空对象。全部保存项的 `approval_ref` 必须等于本次 `authorization_ref`。
+5. 所有目标或文字引用更正 Raw ID 的判断均须列入 `normalize_review`，包括判断未改的情形。逐条写实际批准、原分类、核定后内容及 `raw_dependencies`，覆盖目标及所有实际依赖。无直接引用时省略此清单。判断只可随目标更正 `period`，且只限无金额、无方向的保留判断或已核事实缺口，保留原判断、缺口、来源及其余字段。复核新期间口径及标签，校验与目标的实际日期一致。
+6. 进入 pending 前固定整套候选字节及核查材料版本。按常规 `save`、三路读回验收、`publish`、`verify` 执行，保存和发布传相同的资格清单。因写前逐条差分和写后完整哈希已锁定未改记录，复用其既有结构及资格核查；仍复验全库身份、覆盖、附注、计数、内容指纹与文件集合，重验本批 Raw、涉及的判断及其实际依赖的结构和资格。发布计划保留原凭证、清单摘要、更正条数 `count`、补录与撤出条数 `added_count` 和 `withdrawn_count`、本批 Raw 核定数 `scoped_count`，有判断清单时另记实际同步数 `synchronized_count`。
+
+### 上批新增附注的底稿相对路径更正
+
+仅允许修正上一批发布变更记录中新增的逐记录事实限制。使用上批同一 `authorization_ref`，依赖核验状态为 `batch_reference`，`ledger`、`authorization` 分别列原逐项依据和批准文件的路径及 SHA-256。核对上批已批准的预验版本、依赖核验及同公司逐项依据。仅将原 `review_ref` 的 `records/reviews/<任务>/交审包/<公司>/逐项依据.json` 改为前置 `../../` 的同一路径，按实际附注目录验证新旧指向同址、同字节。预验、保存、发布均复核依据与批准字节。
+
+仅替换读取附注，`batch_review.notes` 列全部对应附注的新摘要，其余三项为空对象。按新附注摘要重新核定每个绑定目标的 Raw 资格和限制。不得改变其他字段、增加绑定、涉及选值或股份规则。不传 Normalize 清单。保留原审批材料和回执，另存本次入口修正、资格与核验依据。
+
 ## 发布变更记录
 
 `begin` 在同一发布锁内从实际写前字节建立记录指纹索引，将 `before_index`、前次发布事务及变更记录引用与 pending 一并保存。`publish` 沿既有批准、入库资格和保存核查完成后，以实际写后字节生成 `data/publications/<公司>/<transaction_id>.json`，按[变更记录schema](publication-changes/v1.0/schema.json)保存；当前发布记录用 `change_log:{path,sha256}` 绑定。变更记录位于发布控制区，不计入Raw、Normalize、读取附注的业务文件集合。
