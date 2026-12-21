@@ -21,8 +21,7 @@
 !/schemas/
 !/config/
 !/src/
-!/docs/
-/docs/*
+/docs/
 
 # 第一版数据、审核包和展示产物备份。
 /v1_bak/
