@@ -3,6 +3,36 @@ from .fixed_table import Table
 from .numeric_composition import Pending, EXPENSES
 
 
+def _apply_reported_directions(mapping, series, table):
+    # Expense-positive presentation is explicit; Raw itself remains untouched.
+    for bid,fact in mapping.get('value_conventions',{}).items():
+        b=mapping['bindings'][bid];m=mapping['metrics'][b['metric']]
+        expense=m['definition_id'] in EXPENSES|{'tax_expense'}
+        payment=m['definition_id'] in {'acquisitions','dividends','buybacks','principal_repayments'}
+        negative_flow=fact['convention']=='outflow_magnitude'
+        # 分部经营亏损可按正数披露。仅在映射明确为费用正列时转向，
+        # 不按金额或科目文字猜测，已带符号的 profit_contribution 保持原值。
+        segment_loss = (m['definition_id'] == 'operating_profit'
+                        and b['metric'].startswith('operating_profit__segment_')
+                        and fact['convention'] == 'expense_positive')
+        reverse = (segment_loss or negative_flow
+                   or (expense and fact['convention'] == 'profit_contribution')
+                   or (payment and fact['convention'] == 'cash_contribution'))
+        if not reverse:
+            continue
+        key = (b['metric'], 'reported', b['period'].get('start'), b['period'].get('end'), b['variant'])
+        if key not in series:
+            continue
+
+        # 只替换展示序列的引用，保留原始单元格供利润率、LTM 和明细追溯。
+        prefix = 'signed-cash|' if negative_flow else 'expense|'
+        ref = ('segment-profit|' if segment_loss else prefix) + bid
+        table.formula(ref, 'sum', [series[key]], weights=[-1], period=b['period'])
+        if negative_flow or segment_loss:
+            table.cells[ref]['detail'] = fact['basis']
+        series[key] = ref
+
+
 def build(g, *, scope=None):
     mapping=g.mapping;series={}
     table=Table(mapping['metrics'].get('revenue',{}).get('currency'))
@@ -37,20 +67,7 @@ def build(g, *, scope=None):
             put(b['metric'],'normalized',b['period'],b['variant'],ref)
     g.cells.update(g.composition.cells)
     for ref,cell in g.cells.items():table.source(ref,cell)
-    # Expense-positive presentation is explicit; Raw itself remains untouched.
-    for bid,fact in mapping.get('value_conventions',{}).items():
-        b=mapping['bindings'][bid];m=mapping['metrics'][b['metric']]
-        expense=m['definition_id'] in EXPENSES|{'tax_expense'}
-        payment=m['definition_id'] in {'acquisitions','dividends','buybacks','principal_repayments'}
-        negative_flow=fact['convention']=='outflow_magnitude'
-        if not expense and not payment and not negative_flow:continue
-        key=(b['metric'],'reported',b['period'].get('start'),b['period'].get('end'),b['variant'])
-        if key not in series:continue
-        if negative_flow or expense and fact['convention']=='profit_contribution' or payment and fact['convention']=='cash_contribution':
-            ref=('signed-cash|' if negative_flow else 'expense|')+bid
-            table.formula(ref,'sum',[series[key]],weights=[-1],period=b['period'])
-            if negative_flow:table.cells[ref]['detail']=fact['basis']
-            series[key]=ref
+    _apply_reported_directions(mapping,series,table)
     # Cash scope outputs already retain complete/known-part identities.
     from .cash_sources import metadata as cash_metadata
     for sid,versions in g.cash.items():

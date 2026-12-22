@@ -112,7 +112,7 @@ def inspect(g,table,series):
         ctx.prec=400
         for (mid,version,start,end,variant),ref in series.items():
             y=g.calendar.annual_dates.get((start,end)) if g.calendar else None
-            if version!='reported' or y is None:continue
+            if version!='reported' or y is None or ref.startswith('ytd|'):continue
             metric=g.mapping['metrics'].get(mid,{})
             if metric.get('kind')!='flow' or metric.get('unit')!='money':continue
             def period_refs(frequency):

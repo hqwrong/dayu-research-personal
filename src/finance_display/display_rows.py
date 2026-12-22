@@ -422,4 +422,6 @@ def build(g,table,series,first,last):
                     for token in (p['start']+'|'+p['end']+'|original','|'+p['end']+'|original'):
                         if token in item['values']['native']:exact[p['end']]=item['values']['native'][token]
                 if 'period' not in item['values'] or exact:item['values']['period']=exact
+    from .cumulative import add as add_cumulative
+    add_cumulative(table, series, pages, g.calendar, periods, metrics, period_scope, RATIOS)
     return pages,periods,sorted(native_periods.values(),key=lambda p:(p['date'],p['end'])),modes
