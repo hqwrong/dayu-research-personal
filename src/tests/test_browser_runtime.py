@@ -26,6 +26,49 @@ class BrowserRuntimeTests(unittest.TestCase):
             runtime.launch_chromium(driver, channel='chrome')
             driver.chromium.launch.assert_called_once_with(channel='chrome')
 
+    def test_antigravity_macos_sandbox_blocks_while_unsandboxed_allows(self):
+        driver = Mock()
+        with patch.object(runtime, 'os') as mock_os, patch.object(runtime, 'sys') as system, \
+             patch.object(runtime, '_macos_mach_register_denied', return_value=False) as mach_denied:
+            system.platform = 'darwin'
+            mock_os.environ = {
+                'ANTIGRAVITY_AGENT': '1',
+                'SSL_CERT_FILE': '/var/folders/xx/T/exebox-cert-12345.crt',
+            }
+            for headless in (True, False):
+                with self.assertRaises(runtime.BrowserLaunchBlocked):
+                    runtime.launch_chromium(driver, headless=headless)
+            driver.chromium.launch.assert_not_called()
+            mach_denied.assert_not_called()
+
+            # Stripping exebox CA vars still blocks when macOS Seatbelt denies mach-register.
+            mock_os.environ = {'ANTIGRAVITY_AGENT': '1'}
+            mach_denied.return_value = True
+            with self.assertRaises(runtime.BrowserLaunchBlocked):
+                runtime.launch_chromium(driver, headless=True)
+            driver.chromium.launch.assert_not_called()
+
+            # Unsandboxed Antigravity (BypassSandbox=true) allows launch.
+            mach_denied.return_value = False
+            self.assertFalse(runtime.restricted_browser_environment())
+            runtime.launch_chromium(driver, channel='chrome', headless=True)
+            driver.chromium.launch.assert_called_once_with(channel='chrome', headless=True)
+
+            # Non-macOS or disabled ANTIGRAVITY_AGENT does not trigger the macOS Antigravity guard.
+            system.platform = 'linux'
+            mock_os.environ = {
+                'ANTIGRAVITY_AGENT': '1',
+                'REQUESTS_CA_BUNDLE': '/tmp/exebox-cert-999.crt',
+            }
+            self.assertFalse(runtime.restricted_browser_environment())
+
+            system.platform = 'darwin'
+            mock_os.environ = {
+                'ANTIGRAVITY_AGENT': '0',
+                'SSL_CERT_FILE': '/tmp/exebox-cert-999.crt',
+            }
+            self.assertFalse(runtime.restricted_browser_environment())
+
     @patch.object(runtime, 'restricted_browser_environment', lambda: True)
     def test_http_and_explicit_browser_recovery_are_distinct(self):
         with tempfile.TemporaryDirectory() as tmp, patch('playwright.async_api.async_playwright') as start:
