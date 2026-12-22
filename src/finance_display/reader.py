@@ -7,7 +7,7 @@ from copy import deepcopy
 from datetime import date
 from pathlib import Path
 from zoneinfo import ZoneInfo
-from .model import Cell, decimal, missing, unique, product, addition, precision_context, calculation_step
+from .model import Cell, decimal, missing, unique, product, addition, precision_context, calculation_step, base_scale
 from .normalize_result import decision_result, validate_read_result
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -30,7 +30,7 @@ def _adjustment_impact(cell, record, amount):
     """Scale a direct adjustment in the same share basis as its target."""
     if amount['currency'] != cell.currency or decimal(amount['scale']) <= 0:
         raise ValueError('调整币种/数量级与目标不符')
-    impact = product(amount['value'], amount['scale'])
+    impact = product(amount['value'], base_scale(amount['scale'], amount.get('unit')))
     raw_unit = record['context']['unit']
     share_unit = f"{cell.currency}/shares"
     if cell.unit == 'per_share' or share_unit in (raw_unit, amount['unit']):
@@ -255,7 +255,9 @@ class PublishedCompany:
         if record['value']['kind'] != 'decimal':
             cell.reason, cell.detail = 'non_numeric', '保留原表达：' + str(record['value'].get('raw', ''))
             return cell
-        if context['unit'] is None or context['currency'] != currency:
+        nonmonetary_na = (currency is None and unit in ('number', 'shares', 'ratio')
+                          and context['currency'] == 'N/A')
+        if context['unit'] is None or (context['currency'] != currency and not nonmonetary_na):
             cell.reason, cell.detail = 'incomparable', '原单位/数量级未知或币种不同'
             return cell
         raw_unit = context['unit'].strip().casefold()
@@ -264,7 +266,7 @@ class PublishedCompany:
             raise ValueError('公司披露同比须绑定百分数或小数比率单位')
         scale_conversion = None
         try:
-            scale = decimal(context['scale'])
+            scale = base_scale(context['scale'], context.get('unit'))
         except ValueError:
             conversion=binding.get('scale_conversion')
             if (not isinstance(conversion,dict) or 'reported_scale' not in conversion

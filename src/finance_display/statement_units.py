@@ -4,6 +4,7 @@ import re
 
 from .reader import shares
 from .display_units import numeric_scale
+from .model import unit_magnitude
 
 
 def statement_role(caption, *, include_notes=False):
@@ -28,7 +29,7 @@ def latest_units(reader):
         classification=source['source_type'].casefold()
         if re.search(r'演示|簡報|简报|路演|presentation|slides|transcript|电话会',classification):
             continue
-        if not re.search(r'年报|年報|年度報告|年度报告|中报|中報|中期報告|中期报告|季报|季報|季度报|季度報|业绩公告|業績公[告佈]|财报|財報|財務報告|财务报告|report|filing|form\s+(?:10-[kq]|20-f|6-k)|\b(?:10-[kq]|20-f|6-k)\b|results announcement|financial statements',classification,re.I):
+        if not re.search(r'年报|年報|年度報告|年度报告|中报|中報|中期報告|中期报告|季报|季報|季度报|季度報|业绩公告|業績公[告佈]|财报|財報|財務報告|财务报告|report|filing|earnings[ -]?releases?|form\s+(?:10-[kq]|20-f|6-k)|\b(?:10-[kq]|20-f|6-k)\b|results announcement|financial statements',classification,re.I):
             continue
         published = reader.source_day(source)
         if published is None or published.isoformat() > reader.as_of:
@@ -57,7 +58,7 @@ def latest_units(reader):
                 continue
             scale = numeric_scale(ctx['scale'])
             if scale is not None:
-                rows.append((end, ctx['currency'], role, str(scale)))
+                rows.append((end, ctx['currency'], role, str(scale * unit_magnitude(ctx.get('unit')))))
         if filing_ends:
             end = max(filing_ends)
             filings[sid] = ((end, published.isoformat()), [row for row in rows if row[0] == end],currencies)

@@ -749,5 +749,65 @@
     "kind": "flow",
     "unit": "money",
     "meaning": "公司原披露的租赁负债实际偿付款，保留本金、利息及其他组成是否拆分和实际现金分类；不默认纯本金或整体均未扣于原分类CFO，不与已含的本金／利息明细重复计入。不属于租赁负债余额变动、非现金确认或损益租赁费用；原对象可表达不等于完整租赁付款或Capex／FCF重叠资格已核。"
+  },
+  "other_income": {
+    "label": "其他收入",
+    "kind": "flow",
+    "unit": "money",
+    "meaning": "利润表运营层列报的其他收入行；不含其他收益／损失净额，按原表行范围保留，不与其他运营外项目合并。"
+  },
+  "finance_income": {
+    "label": "财务收入",
+    "kind": "flow",
+    "unit": "money",
+    "meaning": "利润表财务收入行（利息及其他财务收入合计，按原行列报）；不与金融工具公允价值变动行或权益法损益合并，净额／总额按原表保留。"
+  },
+  "fvtpl_fair_value_changes": {
+    "label": "以公允价值计入损益之金融工具公允价值变动",
+    "kind": "flow",
+    "unit": "money",
+    "meaning": "损益中列报的以公允价值计入损益之金融工具公允价值变动；不含权益法投资损益、处置损益、减值拨备及重计量，不与财务收入或投资收益合计混用。"
+  },
+  "amortized_cost_investments": {
+    "label": "按摊余成本计量的投资",
+    "kind": "stock",
+    "unit": "money",
+    "meaning": "按摊余成本计量的投资余额；流动／非流动由scope区分，不与公允价值计量类别择一、相加或视为可比替代。"
+  },
+  "loans_receivable": {
+    "label": "应收贷款",
+    "kind": "stock",
+    "unit": "money",
+    "meaning": "贷款应收余额（含向客户等发放贷款形成的应收款）；与对外发放贷款现金流、贸易应收分别定义。"
+  },
+  "provisions": {
+    "label": "拨备",
+    "kind": "stock",
+    "unit": "money",
+    "meaning": "资产负债表列报的拨备余额（如保修拨备等）；范围按原表行保留，改名而定义连续的序列保持连续，不与存货减值等单独列报的拨备混用。"
+  },
+  "other_noncurrent_assets": {
+    "label": "其他非流动资产",
+    "kind": "stock",
+    "unit": "money",
+    "meaning": "列报的其他非流动资产余额；按原表行范围保留，不与预付款项及其他应收款项重复计入。"
+  },
+  "other_noncurrent_liabilities": {
+    "label": "其他非流动负债",
+    "kind": "stock",
+    "unit": "money",
+    "meaning": "列报的其他非流动负债余额；按原表行范围保留，不与其他应付款项及应计费用重复计入。"
+  },
+  "reserves": {
+    "label": "储备",
+    "kind": "stock",
+    "unit": "money",
+    "meaning": "公司列报的储备合计行（如股本溢价及其他储备合并列报）；按原表行保留，不与股本、留存收益或非控制性权益混用或拆分。"
+  },
+  "customer_prepayments": {
+    "label": "客户预付款",
+    "kind": "stock",
+    "unit": "money",
+    "meaning": "列报的客户预付款余额（资产方行）；按原表行保留对象范围，不与预付款项及其他应收款项合并。"
   }
 }

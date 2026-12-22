@@ -47,6 +47,36 @@ def precision_context(*values):
     return localcontext(context)
 
 
+_UNIT_MAGNITUDE = (
+    ('百萬', Decimal(1000000)), ('百万', Decimal(1000000)),
+    ('十億', Decimal(1000000000)), ('十亿', Decimal(1000000000)),
+    ('萬億', Decimal(1000000000000)), ('万亿', Decimal(1000000000000)),
+    ('億', Decimal(100000000)), ('亿', Decimal(100000000)),
+    ('萬', Decimal(10000)), ('万', Decimal(10000)),
+    ('千', Decimal(1000)),
+)
+
+
+def unit_magnitude(unit):
+    """Quantity level stated in the original unit name (e.g. 人民幣千元 -> 1000).
+
+    Published records state the original presentation unit and keep scale as the
+    multiplier of the printed number within that unit. The reading/display chain
+    works in base units, so the magnitude carried by the unit name is part of the
+    conversion whenever the unit name carries one.
+    """
+    text = (unit or '').strip()
+    for token, factor in _UNIT_MAGNITUDE:
+        if token in text:
+            return factor
+    return Decimal(1)
+
+
+def base_scale(scale_value, unit):
+    """Multiplier from the record's printed number to the base unit."""
+    return decimal(scale_value) * unit_magnitude(unit)
+
+
 def product(a,b):
     with precision_context(a,b):
         return decimal(a)*decimal(b)
