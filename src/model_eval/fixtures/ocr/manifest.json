@@ -1,0 +1,234 @@
+{
+  "evaluation_id": "ocr-eval-v2",
+  "created_at": "2026-12-22",
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "task_contract": "task.md",
+  "checklist": "checklist.md",
+  "answer_key": "answer_key.json",
+  "total_items": 679,
+  "images": [
+    {
+      "file": "l1_midea_2024_income.png",
+      "path": "images/l1_midea_2024_income.png",
+      "description": "美的集团 FY2024 年报 PDF p.158 / 印刷 p.157（合并及母公司利润表）",
+      "pixels": [
+        1489,
+        2105
+      ],
+      "bytes": 430271,
+      "sha256": "f9558866ced3c226e0fbd62c4864c5dc9335c376ada27571729a940acd452346"
+    },
+    {
+      "file": "l1_midea_2024_inventory.png",
+      "path": "images/l1_midea_2024_inventory.png",
+      "description": "美的集团 FY2024 年报 PDF p.219 / 印刷 p.218（存货附注）",
+      "pixels": [
+        1489,
+        2105
+      ],
+      "bytes": 319237,
+      "sha256": "d7d97b5524275696175fae3dc291ab177f1dfc992872f5f17e3900be28c9d9b8"
+    },
+    {
+      "file": "l1_yumc_2024_kfc.png",
+      "path": "images/l1_yumc_2024_kfc.png",
+      "description": "Yum China FY2024 10-K 印刷 p.73（KFC 经营指标与门店变动）",
+      "pixels": [
+        1650,
+        1455
+      ],
+      "bytes": 262293,
+      "sha256": "979f61a826997f7ad60f99db4c843f498c0d7fa8520da0714850841b78162dbc"
+    },
+    {
+      "file": "l2_midea_equity_p1.png",
+      "path": "images/l2_midea_equity_p1.png",
+      "description": "美的集团 FY2024 年报 PDF p.161 / 印刷 p.160（2023比较期合并权益表，干扰页）",
+      "pixels": [
+        2105,
+        1489
+      ],
+      "bytes": 260099,
+      "sha256": "e248a90b2a89d2601a57cc5d47d8b6b5c61ce0cbbda1532dccbe67f479eb970f"
+    },
+    {
+      "file": "l2_midea_equity_p2.png",
+      "path": "images/l2_midea_equity_p2.png",
+      "description": "美的集团 FY2024 年报 PDF p.162 / 印刷 p.161（2024年度合并权益表，目标页）",
+      "pixels": [
+        2105,
+        1489
+      ],
+      "bytes": 296032,
+      "sha256": "0b4bfc76f1f37842378ddde9b538a6f7066fd55e94978e67abdae8344030c7ab"
+    },
+    {
+      "file": "l2_pingan_ins_2024.png",
+      "path": "images/l2_pingan_ins_2024.png",
+      "description": "中国平安 FY2024 年报 PDF p.257 / 印刷 p.253（2024年度保险合同表，干扰页）",
+      "pixels": [
+        1489,
+        2105
+      ],
+      "bytes": 337597,
+      "sha256": "6c9e97ba7473786c743e96ee67851e474c3f34acbf77240dc027af47287d2537"
+    },
+    {
+      "file": "l2_pingan_ins_2023.png",
+      "path": "images/l2_pingan_ins_2023.png",
+      "description": "中国平安 FY2024 年报 PDF p.258 / 印刷 p.254（2023比较期保险合同表，目标页）",
+      "pixels": [
+        1489,
+        2105
+      ],
+      "bytes": 319909,
+      "sha256": "6993bd57ad9ec90602d67f9727218b2c98580a2c5fd2b6b888d876da4e85d509"
+    },
+    {
+      "file": "l3_tencent_2025_nonifrs.png",
+      "path": "images/l3_tencent_2025_nonifrs.png",
+      "description": "腾讯控股 FY2025 年报 PDF p.22 / 印刷 p.21（繁体无框双年度 Non-IFRS 调节表）",
+      "pixels": [
+        1489,
+        2020
+      ],
+      "bytes": 350482,
+      "sha256": "39cfe8173688757140ae4ada7512cb0363b64483aec7684e8196e76cfbaa8683"
+    },
+    {
+      "file": "l3_tencent_2025q4_rev_chart.png",
+      "path": "images/l3_tencent_2025q4_rev_chart.png",
+      "description": "腾讯控股 2025Q4 官方业绩演示 Slide 15（分部收入 15 柱堆叠柱状图）",
+      "pixels": [
+        2000,
+        1125
+      ],
+      "bytes": 167775,
+      "sha256": "df0662d9aade5ce4cf7d8570cbd707477c24c64f34852883e0c1ab702ea7b7f9"
+    },
+    {
+      "file": "l3_meta_2025q4_geo_chart.png",
+      "path": "images/l3_meta_2025q4_geo_chart.png",
+      "description": "Meta Q4 2025 官方业绩演示 Slide 2（分地区广告收入 9 季堆叠柱状图）",
+      "pixels": [
+        1908,
+        1080
+      ],
+      "bytes": 175453,
+      "sha256": "4a5b74514530381e09d540235cdf2da4605231bd3d3f923a470523b07aebae70"
+    },
+    {
+      "file": "l4_neway_2014_income_scan.png",
+      "path": "images/l4_neway_2014_income_scan.png",
+      "description": "纽威股份 2014 年度真实扫描审计报告 p.7 / 第5页（合并利润表）",
+      "pixels": [
+        1488,
+        2105
+      ],
+      "bytes": 578030,
+      "sha256": "cbd908a71fd872a96ce578e531f8f9f74f7b769f39a3a3a4775c421317d0d93f"
+    },
+    {
+      "file": "l4_yutong_2014_cf_scan.png",
+      "path": "images/l4_yutong_2014_cf_scan.png",
+      "description": "宇通客车 2014 年度真实扫描审计报告 p.8 / 第4页（合并现金流量表，含真实公章遮挡）",
+      "pixels": [
+        1489,
+        2106
+      ],
+      "bytes": 317266,
+      "sha256": "102c7047d33e02cebb8f41aa162f44894e9319f5a96010387a1515d27f1aa2f8"
+    }
+  ],
+  "tasks": [
+    {
+      "task_id": "O-L1-BASE",
+      "level": "L1",
+      "mode": "fields",
+      "title": "三页高频视觉陷阱字段（24字段）",
+      "images": [
+        "l1_midea_2024_income.png",
+        "l1_midea_2024_inventory.png",
+        "l1_yumc_2024_kfc.png"
+      ],
+      "item_count": 24
+    },
+    {
+      "task_id": "O-L2-T1",
+      "level": "L2",
+      "mode": "table",
+      "title": "美的 2024 合并股东权益变动表（完整不拆卷）",
+      "images": [
+        "l2_midea_equity_p1.png",
+        "l2_midea_equity_p2.png"
+      ],
+      "item_count": 150
+    },
+    {
+      "task_id": "O-L2-T2",
+      "level": "L2",
+      "mode": "table",
+      "title": "中国平安 2023 比较期保险合同负债分析表（完整不拆卷）",
+      "images": [
+        "l2_pingan_ins_2024.png",
+        "l2_pingan_ins_2023.png"
+      ],
+      "item_count": 189
+    },
+    {
+      "task_id": "O-L3-T1",
+      "level": "L3",
+      "mode": "table",
+      "title": "腾讯 2024 年度低对比度无框繁体 Non-IFRS 调节表",
+      "images": [
+        "l3_tencent_2025_nonifrs.png"
+      ],
+      "item_count": 63
+    },
+    {
+      "task_id": "O-L3-C1",
+      "level": "L3",
+      "mode": "table",
+      "title": "腾讯 2025Q4 业绩演示 Slide 15 堆叠柱状图",
+      "images": [
+        "l3_tencent_2025q4_rev_chart.png"
+      ],
+      "item_count": 120
+    },
+    {
+      "task_id": "O-L3-C2",
+      "level": "L3",
+      "mode": "table",
+      "title": "Meta 2025Q4 业绩演示 Slide 2 分地区堆叠柱状图",
+      "images": [
+        "l3_meta_2025q4_geo_chart.png"
+      ],
+      "item_count": 45
+    },
+    {
+      "task_id": "O-L4-S1",
+      "level": "L4",
+      "mode": "table",
+      "title": "纽威股份 2014 真实扫描合并利润表",
+      "images": [
+        "l4_neway_2014_income_scan.png"
+      ],
+      "item_count": 64
+    },
+    {
+      "task_id": "O-L4-S2",
+      "level": "L4",
+      "mode": "fields",
+      "title": "宇通客车 2014 真实扫描合并现金流量表（含公章遮挡抗幻觉）",
+      "images": [
+        "l4_yutong_2014_cf_scan.png"
+      ],
+      "item_count": 24
+    }
+  ]
+}
