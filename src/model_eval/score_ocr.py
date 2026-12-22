@@ -99,12 +99,22 @@ _CN_YEAR_DIGIT = {"零": "0", "〇": "0", "○": "0", "一": "1", "二": "2", "�
                   "五": "5", "六": "6", "七": "7", "八": "8", "九": "9"}
 _CN_YEAR_RE = re.compile(r"二[零〇○0]二([零〇○一二三四五六七八九0-9])")
 _SCOPE_EXCLUSION_RE = re.compile(
-    r"\((?:不含|不包括|非|不是|不得混入|并非|不涉及|排除)[^()]*\)"
+    r"(?:(?<=\()|[,，;；、\s])(?:不含|不包括|非(?!国际财务报告|经常性|流动|控制性|金融|现金)|不是|不得混入|并非|不涉及|排除)[^()]*?(?=\))"
+)
+_SCOPE_DOC_PAREN_RE = re.compile(
+    r"\(\s*(?:fy\s*)?202[0-9]\s*(?:年度报告|年年报|年报|年度?财务报表)[^()]{0,24}\)",
+    re.IGNORECASE,
 )
 _SCOPE_DOC_PREFIX_RE = re.compile(
-    r"(?:fy\s*)?202[0-9]\s*(?:年度报告|年报|年度?财务报表)"
+    r"(?:fy\s*)?202[0-9]\s*(?:年度报告|年年报|年报|年度?财务报表)"
     r"(?:\s*附注\s*\d+|\s*第?\s*\d+\s*页|\s*p\.?\s*\d+)*"
     r"(?:\s*中的|\s*中|\s*内|\s*下方|\s*[:：、，,]+)",
+    re.IGNORECASE,
+)
+_UNIT_DISCLAIMER_RE = re.compile(
+    r"(?:另有指明者?除外|除另有指明外?|除特别注明外|除另有说明外|"
+    r"unless\s+otherwise\s+(?:stated|specified|noted)|"
+    r"except\s+(?:as\s+otherwise\s+)?(?:stated|specified|noted|per\s+share(?:\s+data)?))",
     re.IGNORECASE,
 )
 
@@ -187,7 +197,8 @@ def _parse_unit_atom(raw: str) -> tuple[str | None, str | None, bool]:
         return None, None, False
 
     rest = _strip_currency_tokens(s)
-    # Remove benign wrappers like "单位:", "in ", "per share", "每股", brackets/colons
+    # Remove verbatim report disclaimers (e.g. "另有指明者除外") and benign wrappers
+    rest = _UNIT_DISCLAIMER_RE.sub(" ", rest)
     rest = re.sub(r"(?:^|\b)(?:单位|in|per\s+share|每股)(?:\b|[:：\s])", " ", rest)
     rest = re.sub(r"[:：()（）\[\],，;；]", " ", rest)
     rest = re.sub(r"\s+", " ", rest).strip()
@@ -499,9 +510,10 @@ def _check_scope(table_key: dict[str, Any], actual_scope: Any) -> tuple[bool, st
         return True, None
 
     norm_scope = _normalize_scope_text(actual_scope)
-    # Strip parenthetical exclusion clauses and source-document citation prefixes
+    # Strip parenthetical exclusion clauses and source-document citation prefixes/parentheticals
     # before checking forbidden keywords so faithful headers/exclusions are never penalized.
     cleaned = _SCOPE_EXCLUSION_RE.sub(" ", norm_scope)
+    cleaned = _SCOPE_DOC_PAREN_RE.sub(" ", cleaned)
     cleaned = _SCOPE_DOC_PREFIX_RE.sub(" ", cleaned)
 
     for bad in table_key.get("scope_keywords_forbidden", []):
@@ -532,18 +544,21 @@ def _check_table_unit(table_key: dict[str, Any], actual_unit: Any) -> bool:
         return False
     expected_unit = table_key["unit"]
     act_norm = _to_simplified(_norm_basic(actual_unit)).lower()
-    for alias in table_key.get("unit_aliases", []):
-        if act_norm == _to_simplified(_norm_basic(alias)).lower():
-            return True
+    alias_norms = {_to_simplified(_norm_basic(a)).lower() for a in table_key.get("unit_aliases", [])}
+    if act_norm in alias_norms:
+        return True
 
     if "/" in expected_unit:
         exp_parts = [p.strip() for p in re.split(r"[/／╱]", expected_unit) if p.strip()]
-        act_parts = [p.strip() for p in re.split(r"[/／╱]", actual_unit) if p.strip()]
+        act_parts = [p.strip() for p in re.split(r"[/／╱;；]", actual_unit) if p.strip()]
         if len(exp_parts) != len(act_parts):
             return False
         for ep, ap in zip(exp_parts, act_parts):
+            ap_clean = _norm_basic(ap)
+            if ":" in ap_clean:
+                ap_clean = ap_clean.rsplit(":", 1)[-1].strip()
             ec, es, ev = _parse_unit_atom(ep)
-            ac, as_, av = _parse_unit_atom(ap)
+            ac, as_, av = _parse_unit_atom(ap_clean)
             if not ev or not av:
                 return False
             if ec and ac != ec:
@@ -555,7 +570,29 @@ def _check_table_unit(table_key: dict[str, Any], actual_unit: Any) -> bool:
         return True
 
     ok, _ = check_value_match(expected_unit, actual_unit, "unit")
-    return ok
+    if ok:
+        return True
+
+    # Accept equivalent synonym combinations like "USD million (In Millions)" or "USD million / In Millions"
+    # strictly when EVERY part independently matches expected_unit or an explicit unit_alias.
+    def _part_matches(part: str) -> bool:
+        p_norm = _to_simplified(_norm_basic(part)).lower()
+        if p_norm in alias_norms:
+            return True
+        p_ok, _ = check_value_match(expected_unit, part, "unit")
+        return p_ok
+
+    paren_m = re.fullmatch(r"(.+?)\s*\(([^()]+)\)", _norm_basic(actual_unit))
+    if paren_m:
+        parts = [paren_m.group(1).strip(), paren_m.group(2).strip()]
+        if all(_part_matches(p) for p in parts):
+            return True
+
+    slash_parts = [p.strip() for p in re.split(r"[/／╱]", actual_unit) if p.strip()]
+    if len(slash_parts) >= 2 and all(_part_matches(p) for p in slash_parts):
+        return True
+
+    return False
 
 
 def _expected_by_kind_for_table(exp_rows: list[dict[str, Any]]) -> dict[str, dict[str, int]]:

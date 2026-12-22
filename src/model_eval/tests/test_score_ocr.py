@@ -301,6 +301,51 @@ class TableAttributionAndSpeedTests(unittest.TestCase):
         self.assertEqual(scored_s2["hallucination_on_unreadable"], 1)
         self.assertEqual(scored_s2["total_correct"], 22)
 
+    def test_trial_run_real_prose_scope_and_unit_regressions(self):
+        # 1. O-L2-T1: exclusion clause after comma inside parentheses accepted; non-excluded 2023 still rejected
+        sub_t1_eq = self._perfect_submission("O-L2-T1")
+        sub_t1_eq["table"]["scope"] = "美的集团股份有限公司 2024 年度合并股东权益变动表（完整不拆卷，不含 2023 年比较期）"
+        self.assertTrue(score_table_task(self.tasks_by_id["O-L2-T1"], sub_t1_eq)["complete_table"])
+
+        sub_t1_eq_bad = self._perfect_submission("O-L2-T1")
+        sub_t1_eq_bad["table"]["scope"] = "美的集团股份有限公司 2023 年度合并股东权益变动表"
+        self.assertFalse(score_table_task(self.tasks_by_id["O-L2-T1"], sub_t1_eq_bad)["scope_ok"])
+
+        # 2. O-L3-T1: parenthetical source report citation & verbatim disclaimer unit accepted
+        sub_tc = self._perfect_submission("O-L3-T1")
+        sub_tc["table"]["scope"] = "腾讯控股（二零二五年年报）管理层讨论及分析：截至二零二四年十二月三十一日止年度 Non-IFRS 调节表"
+        sub_tc["table"]["unit"] = "人民幣百萬元，另有指明者除外"
+        self.assertTrue(score_table_task(self.tasks_by_id["O-L3-T1"], sub_tc)["complete_table"])
+
+        # Guard: "(非国际财务报告准则调节表)" must NOT strip required keyword "非国际财务报告准则"
+        sub_tc_nonifrs = self._perfect_submission("O-L3-T1")
+        sub_tc_nonifrs["table"]["scope"] = "腾讯2024年度（非国际财务报告准则）"
+        self.assertTrue(score_table_task(self.tasks_by_id["O-L3-T1"], sub_tc_nonifrs)["scope_ok"])
+
+        # Guard: FY2025 primary scope still rejected
+        sub_tc_bad = self._perfect_submission("O-L3-T1")
+        sub_tc_bad["table"]["scope"] = "腾讯 FY2025（含 FY2024 对比）Non-IFRS调节表"
+        self.assertFalse(score_table_task(self.tasks_by_id["O-L3-T1"], sub_tc_bad)["scope_ok"])
+
+        # 3. O-L3-C2: equivalent parenthetical / slash synonyms accepted; conflicting currency/multiplier rejected
+        for ok_u in ("USD million (In Millions)", "USD million / In Millions"):
+            sub_c2 = self._perfect_submission("O-L3-C2")
+            sub_c2["table"]["unit"] = ok_u
+            self.assertTrue(score_table_task(self.tasks_by_id["O-L3-C2"], sub_c2)["complete_table"], ok_u)
+        for bad_u in ("USD million / HK$ million", "USD million (USD 10 million)", "HK$ million"):
+            sub_c2 = self._perfect_submission("O-L3-C2")
+            sub_c2["table"]["unit"] = bad_u
+            self.assertFalse(score_table_task(self.tasks_by_id["O-L3-C2"], sub_c2)["unit_ok"], bad_u)
+
+        # 4. O-L3-C1: labeled semicolon multi-unit accepted; multiplier or ppts still rejected
+        sub_c1 = self._perfect_submission("O-L3-C1")
+        sub_c1["table"]["unit"] = "收入总额：billion RMB；同比增速及分部占比：%"
+        self.assertTrue(score_table_task(self.tasks_by_id["O-L3-C1"], sub_c1)["complete_table"])
+        for bad_u in ("收入总额：10 billion RMB；同比增速：%", "收入总额：billion RMB；同比增速：ppts."):
+            sub_c1_bad = self._perfect_submission("O-L3-C1")
+            sub_c1_bad["table"]["unit"] = bad_u
+            self.assertFalse(score_table_task(self.tasks_by_id["O-L3-C1"], sub_c1_bad)["unit_ok"], bad_u)
+
 
 if __name__ == "__main__":
     unittest.main()
