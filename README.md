@@ -271,6 +271,13 @@ py -3 -m venv .venv
 执行 handbook/协议全面审查.md 协议，审查 handbook/ 下的全部协议，列出问题、影响和修改建议，暂不修改文件。
 ```
 
+## [模型能力测试](handbook/模型能力测试.md)
+
+```text
+执行 handbook/模型能力测试.md 协议，模型：codex:mimo、claude:mimo
+执行 handbook/模型能力测试.md 协议，汇报模型能力
+```
+
 ## 本机配置
 
 只在用到相应功能时设置。Agent 会在首次写入时按需创建目录，下面的本机配置文件均由 Git 忽略。想先试用工具，可以运行无需配置的[离线命令行示例](src/EXAMPLES.md)。
