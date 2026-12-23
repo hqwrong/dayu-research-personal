@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>财务数据</title>
 <style>
 :root{--paper:#f5f6f3;--ink:#18332e;--muted:#667870;--line:#dce4de;--accent:#126953;--panel:#fff;--zero:#8a6600;--negative:#a3355a;--missing:#697780}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d8ad4b;outline-offset:3px}button{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);padding:7px 12px}button:hover{background:#eaf3ee}.shell{display:grid;grid-template-columns:215px minmax(0,1fr);min-height:100vh}aside{min-width:0;border-right:1px solid var(--line);padding:30px 18px;position:sticky;top:0;height:100vh;background:#edf1eb;display:flex;flex-direction:column}.brand{font-size:11px;letter-spacing:3px;color:var(--muted);margin:0 10px 10px}.company{font-size:23px;font-weight:650;margin:0 10px 27px;overflow-wrap:anywhere}.nav{display:grid;gap:5px}.nav button{text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:6px}.nav button.active{background:var(--ink);color:#fff}.nav small{display:inline-block;width:24px;opacity:.55;font-size:10px}.aside-bottom{margin-top:auto;font-size:12px;padding:24px 10px 0;color:var(--muted)}main{padding:30px 32px;min-width:0;max-width:1900px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}h1{font-size:29px;font-weight:600;margin:6px 0 4px}p{margin:7px 0}.sub{color:var(--muted);font-size:12px}.header{display:flex;justify-content:space-between;align-items:center;gap:20px}.tag{display:inline-block;border:1px solid #c7dbcf;background:#edf7f0;border-radius:20px;padding:4px 10px;font-size:11px;color:#32674b}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:23px 0 14px}.modes{display:flex;gap:3px;background:#e5ebe4;padding:3px;border-radius:9px}.modes button{border:0;background:transparent;padding:6px 12px}.modes button.active{background:#fff;box-shadow:0 1px 3px #0001}.filters{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters label{font-size:12px;color:var(--muted)}select,input{border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px 9px;color:var(--ink)}input{max-width:190px}.table-wrap{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:61vh}table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums;font-size:12px}th,td{padding:10px 13px;border-bottom:1px solid #edf0ec;text-align:right;white-space:nowrap}thead th{position:sticky;top:0;z-index:3;background:#f1f5ef;color:var(--muted);font-weight:500;font-size:11px}th:first-child,td:first-child{position:sticky;left:0;text-align:left;min-width:255px;max-width:380px;background:#fff;z-index:2}thead th:first-child{z-index:4;background:#f1f5ef}tbody tr:hover td{background:#f7faf6}.metric{font-weight:500}.metric,.unit{white-space:normal;overflow-wrap:anywhere}.unit{color:var(--muted);font-weight:400;font-size:10px;display:block}.number{border:0;padding:0;background:none!important;border-radius:0;font:inherit;color:inherit}.number.has-notes{border-bottom:1px dotted #98b4a5}.gap{font-size:10px;color:var(--missing)}.zero_denominator,.zero_base,.zero_endpoint{color:var(--zero)}.negative_denominator,.negative_base,.negative_endpoint{color:var(--negative)}.group td{background:#f2f5f0!important;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px}.group td:first-child{white-space:normal;overflow-wrap:anywhere}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:9px 2px}.legend span:before{content:'●';margin-right:5px}.legend .zero{color:var(--zero)}.legend .negative{color:var(--negative)}.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.chart{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}.chart-export{float:right;font-size:12px;margin-bottom:8px}#annual-disclosures{margin:10px 2px}#annual-table{font-size:12px;max-height:25vh;overflow:auto}.chart h2{font-size:13px;font-weight:500;margin:0 0 5px}.chart svg{width:100%;height:auto;display:block}.chart-note{font-size:10px;color:var(--muted)}.chart-picker{display:flex;align-items:center;gap:10px;margin-top:24px}.chart-picker label{flex:0 0 auto;white-space:nowrap}.chart-picker select{max-width:100%;min-width:0;flex:1 1 0}footer{margin:20px 0;color:var(--muted);font-size:11px}dialog{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(850px,92vw);max-height:85vh;box-shadow:0 20px 90px #0003}dialog::backdrop{background:#172f2855}dialog header{display:flex;justify-content:space-between;align-items:center;gap:10px}dialog h2{font-size:19px;margin:0}.detail-block{margin-top:17px;padding-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}.detail-block h3{font-size:13px}.detail-block pre{white-space:pre-wrap;font-size:12px;background:#f6f8f4;padding:12px;border-radius:6px}a{color:var(--accent)}.empty{padding:25px;color:var(--muted)}.note-badge{font-size:10px;color:#937746;margin-left:6px}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}button,select,input{font:inherit}button,select{cursor:pointer}button:focus-visible,select:focus-visible,a:focus-visible{outline:3px solid #d8ad4b;outline-offset:3px}button{border:1px solid var(--line);border-radius:7px;background:#fff;color:var(--ink);padding:7px 12px}button:hover{background:#eaf3ee}.shell{display:grid;grid-template-columns:215px minmax(0,1fr);min-height:100vh}aside{min-width:0;border-right:1px solid var(--line);padding:30px 18px;position:sticky;top:0;height:100vh;background:#edf1eb;display:flex;flex-direction:column}.brand{font-size:11px;letter-spacing:3px;color:var(--muted);margin:0 10px 10px}.company{font-size:23px;font-weight:650;margin:0 10px 27px;overflow-wrap:anywhere}.nav{display:grid;gap:5px}.nav button{text-align:left;border:0;background:transparent;padding:10px 12px;border-radius:6px}.nav button.active{background:var(--ink);color:#fff}.nav small{display:inline-block;width:24px;opacity:.55;font-size:10px}.aside-bottom{margin-top:auto;font-size:12px;padding:24px 10px 0;color:var(--muted)}main{padding:30px 32px;min-width:0;max-width:1900px}.eyebrow{font-size:11px;letter-spacing:2px;color:var(--muted)}h1{font-size:29px;font-weight:600;margin:6px 0 4px}p{margin:7px 0}.sub{color:var(--muted);font-size:12px}.header{display:flex;justify-content:space-between;align-items:center;gap:20px}.tag{display:inline-block;border:1px solid #c7dbcf;background:#edf7f0;border-radius:20px;padding:4px 10px;font-size:11px;color:#32674b}.toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:23px 0 14px}.modes{display:flex;gap:3px;background:#e5ebe4;padding:3px;border-radius:9px}.modes button{border:0;background:transparent;padding:6px 12px}.modes button.active{background:#fff;box-shadow:0 1px 3px #0001}.filters{margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap}.filters label{font-size:12px;color:var(--muted)}select,input{border:1px solid var(--line);border-radius:6px;background:#fff;padding:6px 9px;color:var(--ink)}input{max-width:190px}.table-wrap{background:#fff;border:1px solid var(--line);border-radius:10px;overflow:auto;max-height:61vh}table{border-collapse:separate;border-spacing:0;min-width:100%;font-variant-numeric:tabular-nums;font-size:12px}th,td{padding:10px 13px;border-bottom:1px solid #edf0ec;text-align:right;white-space:nowrap}thead th{position:sticky;top:0;z-index:3;background:#f1f5ef;color:var(--muted);font-weight:500;font-size:11px}th:first-child,td:first-child{position:sticky;left:0;text-align:left;min-width:255px;max-width:380px;background:#fff;z-index:2}thead th:first-child{z-index:4;background:#f1f5ef}tbody tr:hover td{background:#f7faf6}.metric{font-weight:500}.metric,.unit{white-space:normal;overflow-wrap:anywhere}.unit{color:var(--muted);font-weight:400;font-size:10px;display:block}.number{border:0;padding:0;background:none!important;border-radius:0;font:inherit;color:inherit}.number.has-notes{border-bottom:1px dotted #98b4a5}.gap{font-size:10px;color:var(--missing)}.zero_denominator,.zero_base,.zero_endpoint{color:var(--zero)}.negative_denominator,.negative_base,.negative_endpoint{color:inherit}.group td{background:#f2f5f0!important;font-size:10px;color:var(--muted);font-weight:600;letter-spacing:1px}.group td:first-child{white-space:normal;overflow-wrap:anywhere}.delta{display:block;font-size:11px;line-height:1.35;font-weight:400;color:#8a5a48;letter-spacing:0}.delta .delta-label{color:#9a7a68;margin-right:4px}.delta[data-kind="share"]{color:#3f6b5c}.delta[data-kind="share"] .delta-label{color:#6f8a7f}.delta .number{font-size:11px}.segment-picker{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--muted)}.segment-picker[hidden]{display:none}.table-wrap th:first-child,.table-wrap td:first-child{box-shadow:1px 0 0 var(--line)}.table-wrap.hide-yoy .delta[data-kind="yoy"]{display:none}.table-wrap.hide-qoq .delta[data-kind="qoq"]{display:none}.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin:9px 2px}.legend span:before{content:'●';margin-right:5px}.legend .zero{color:var(--zero)}.delta-toggles{display:flex;gap:12px;align-items:center;font-size:12px;color:var(--muted)}.delta-toggles label{display:flex;gap:5px;align-items:center;cursor:pointer}.charts{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0}.chart{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;min-width:0}.chart-export{float:right;font-size:12px;margin-bottom:8px}#annual-disclosures{margin:10px 2px}#annual-table{font-size:12px;max-height:25vh;overflow:auto}.chart h2{font-size:13px;font-weight:500;margin:0 0 5px}.chart svg{width:100%;height:auto;display:block}.chart-note{font-size:10px;color:var(--muted)}.chart-picker{display:flex;align-items:center;gap:10px;margin-top:24px}.chart-picker label{flex:0 0 auto;white-space:nowrap}.chart-picker select{max-width:100%;min-width:0;flex:1 1 0}footer{margin:20px 0;color:var(--muted);font-size:11px}dialog{border:1px solid var(--line);border-radius:12px;padding:24px;width:min(850px,92vw);max-height:85vh;box-shadow:0 20px 90px #0003}dialog::backdrop{background:#172f2855}dialog header{display:flex;justify-content:space-between;align-items:center;gap:10px}dialog h2{font-size:19px;margin:0}.detail-block{margin-top:17px;padding-top:12px;border-top:1px solid var(--line);overflow-wrap:anywhere}.detail-block h3{font-size:13px}.detail-block pre{white-space:pre-wrap;font-size:12px;background:#f6f8f4;padding:12px;border-radius:6px}a{color:var(--accent)}.empty{padding:25px;color:var(--muted)}.note-badge{font-size:10px;color:#937746;margin-left:6px}
 @media(max-width:850px){.shell{grid-template-columns:1fr}aside{height:auto;position:static;padding:18px}.company{margin-bottom:12px}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.aside-bottom{display:none}main{padding:20px 14px}.charts{grid-template-columns:1fr}.header{align-items:flex-start}.filters{margin-left:0}th:first-child,td:first-child{min-width:200px;max-width:250px}.table-wrap{max-height:65vh}}@media print{aside,.toolbar,.chart-picker{display:none}.shell{display:block}main{padding:0}.table-wrap{max-height:none;overflow:visible}th:first-child,td:first-child{position:static}.charts{break-inside:avoid}body{background:#fff}}
-.number.value-zero{color:var(--zero)}.number.value-negative{color:var(--negative)}.chart circle.value-zero{fill:var(--zero)}.chart circle.value-negative{fill:var(--negative)}
+.number.value-zero{color:var(--zero)}.number.value-negative{color:inherit}.chart circle.value-zero{fill:var(--zero)}.chart circle.value-negative{fill:currentColor}
 .number.limited{background:#fff2cc!important;box-shadow:0 0 0 3px #fff2cc}.limit-mark{color:#825900;font-weight:700}
-.adjustment-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#f6f8f4;padding:12px;border-radius:6px}.adjustment-totals dt{font-size:12px;color:var(--muted)}.adjustment-totals dd{margin:4px 0 0;font-weight:600;font-variant-numeric:tabular-nums}.adjustment-items{list-style:none;padding:0;margin:12px 0}.adjustment-items li{padding:10px 0;border-bottom:1px solid var(--line)}.adjustment-item-heading{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.adjustment-contribution{font-variant-numeric:tabular-nums}.adjustment-reason{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.adjustment-full{font-size:12px}.adjustment-bridge .value-negative{color:var(--negative)}.adjustment-bridge .value-zero{color:var(--zero)}@media(max-width:600px){.adjustment-totals{grid-template-columns:1fr;gap:8px}.adjustment-totals>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.adjustment-totals dd{margin:0}}
+.adjustment-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;background:#f6f8f4;padding:12px;border-radius:6px}.adjustment-totals dt{font-size:12px;color:var(--muted)}.adjustment-totals dd{margin:4px 0 0;font-weight:600;font-variant-numeric:tabular-nums}.adjustment-items{list-style:none;padding:0;margin:12px 0}.adjustment-items li{padding:10px 0;border-bottom:1px solid var(--line)}.adjustment-item-heading{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px}.adjustment-contribution{font-variant-numeric:tabular-nums}.adjustment-reason{font-size:12px;color:var(--muted);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.adjustment-full{font-size:12px}.adjustment-bridge .value-negative{color:inherit}.adjustment-bridge .value-zero{color:var(--zero)}@media(max-width:600px){.adjustment-totals{grid-template-columns:1fr;gap:8px}.adjustment-totals>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}.adjustment-totals dd{margin:0}}
 .calculation-inputs details{margin:8px 0 8px 12px;padding:8px;border-left:2px solid var(--line);overflow-wrap:anywhere}.calculation-inputs summary{cursor:pointer;font-size:12px}.calculation-inputs p{font-size:12px;white-space:pre-wrap}
 
-#mode{display:none}.modes:empty{display:none}.number{color:inherit}.negative{color:var(--negative)}.zero{color:var(--zero)}td.limited .number{background:#fff2cc!important;box-shadow:0 0 0 3px #fff2cc}.metric{display:block}.chart-title{font-size:13px;font-weight:500;margin-bottom:8px}.chart-notes{display:block;font-size:11px;color:var(--muted)}.chart svg{height:auto;width:100%}.period-filter{display:flex;align-items:center;gap:6px}.detail-evidence{margin-top:16px}.detail-evidence summary{cursor:pointer;color:var(--accent)}#body>button{display:block;max-width:100%;text-align:left;margin:8px 0;overflow-wrap:anywhere}#body pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8f4;padding:12px;border-radius:6px;font-size:12px}#body p{overflow-wrap:anywhere}.table-wrap td{min-width:110px}.table-wrap td:first-child,.table-wrap th:first-child{min-width:255px;max-width:300px;white-space:normal}.chart-picker{flex-wrap:wrap}#trend{min-width:160px}#body .detail-evidence pre{max-height:55vh;overflow:auto}
+#mode{display:none}.modes:empty{display:none}.number{color:inherit}.negative{color:inherit}.zero{color:var(--zero)}td.limited .number{background:#fff2cc!important;box-shadow:0 0 0 3px #fff2cc}.metric{display:block}.chart-title{font-size:13px;font-weight:500;margin-bottom:8px}.chart-notes{display:block;font-size:11px;color:var(--muted)}.chart svg{height:auto;width:100%}.period-filter{display:flex;align-items:center;gap:6px}.detail-evidence{margin-top:16px}.detail-evidence summary{cursor:pointer;color:var(--accent)}#body>button{display:block;max-width:100%;text-align:left;margin:8px 0;overflow-wrap:anywhere}#body pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f8f4;padding:12px;border-radius:6px;font-size:12px}#body p{overflow-wrap:anywhere}.table-wrap td{min-width:110px}.table-wrap td:first-child,.table-wrap th:first-child{min-width:255px;max-width:300px;white-space:normal}.chart-picker{flex-wrap:wrap}#trend{min-width:160px}#body .detail-evidence pre{max-height:55vh;overflow:auto}
 @media(max-width:600px){aside{padding:16px 14px}.company{font-size:21px;margin:0 0 12px}.brand{margin-left:0}.nav{gap:2px}.nav button{padding:8px}.header{flex-wrap:wrap;gap:8px}main{padding:18px 10px}.toolbar{margin:18px 0 12px}.filters{gap:8px;width:100%}.period-filter{flex-wrap:wrap}.table-wrap td:first-child,.table-wrap th:first-child{min-width:140px;max-width:140px;width:140px}.table-wrap td,.table-wrap th{padding:9px 10px}.charts{gap:12px}.chart{padding:12px}.modes{flex-wrap:wrap}dialog{padding:16px}.tag{font-size:10px}}
 .table-wrap{overflow-x:scroll;scrollbar-gutter:stable}
 .table-wrap::-webkit-scrollbar{width:14px;height:14px}
@@ -17,11 +17,18 @@
 .table-wrap::-webkit-scrollbar-thumb:hover{background:#526f60}
 @supports not selector(::-webkit-scrollbar){.table-wrap{scrollbar-width:auto;scrollbar-color:#829b8e #e5ebe4}}
 .group-row th:first-child{position:sticky;top:auto;left:0;z-index:2;text-align:left;background:#f0f4ee}.group-row td{background:#f0f4ee}
+.origin{display:inline-block;font-size:11px;line-height:1.45;margin-left:5px;padding:0 4px;border-radius:4px;background:#e3f3ec;color:#14634f;vertical-align:middle;white-space:nowrap}
+.origin.calc{background:#e7edfa;color:#294d89}
+.origin.diff{background:#fff0cc;color:#854608}
+.number.has-difference{position:relative}
+.number.has-difference::before,.difference-key::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:#b97919;margin-right:5px;vertical-align:middle}
+.legend .difference-key{display:none}
+#scroll:has(.has-difference)+.legend .difference-key{display:inline}
 </style>
 <div class="shell"><aside><div class="brand">FINANCIAL DATA</div><div class="company" id="company">正在读取…</div><nav class="nav" id="nav" aria-label="财务页面"></nav><div class="aside-bottom">原披露与研究口径分列<br>点击数值查看依据及批注</div></aside>
 <main><header class="header"><div><div class="eyebrow" id="page-number"></div><h1 id="title">财务数据</h1><p class="sub" id="subtitle"></p></div><span id="review-status"></span></header>
-<div class="toolbar"><select id="mode" aria-label="时间视图"></select><div class="modes" id="modes" aria-label="时间视图"></div><div class="filters"><label>显示 <select id="count"><option value="12">最近12期</option><option value="20">最近20期</option><option value="0">全部期间</option></select></label><input id="search" type="search" placeholder="筛选科目" aria-label="筛选科目"><label class="period-filter">期间 <select id="start" aria-label="起始期间"></select> — <select id="end" aria-label="结束期间"></select></label></div></div>
-<div class="table-wrap" id="scroll" tabindex="0" role="region" aria-label="财务数据表，可横向滚动"><table id="table"></table></div><div class="legend"><span class="zero">零值／零基数</span><span class="negative">负值／负基数</span><span>—：查看具体缺因</span></div><p class="sub">†及黄色底纹表示缺失或限制。点击数值查看公式、来源及已作处理；已核部分不代表完整值或上下界。</p><footer id="footer"></footer>
+<div class="toolbar"><select id="segment-dimension" aria-label="分部划分方式" hidden><option value="business">按业务划分</option><option value="region">按地区划分</option></select><select id="mode" aria-label="时间视图"></select><div class="modes" id="modes" aria-label="时间视图"></div><label class="segment-picker" id="segment-picker" hidden>分部指标 <select id="segment-metric" aria-label="分部指标"></select></label><div class="delta-toggles" aria-label="同环比显示"><label><input type="checkbox" id="show-yoy" checked> 同比</label><label><input type="checkbox" id="show-qoq"> 环比</label></div><div class="filters"><label>显示 <select id="count"><option value="12">最近12期</option><option value="20">最近20期</option><option value="0">全部期间</option></select></label><input id="search" type="search" placeholder="筛选科目" aria-label="筛选科目"><label class="period-filter">期间 <select id="start" aria-label="起始期间"></select> — <select id="end" aria-label="结束期间"></select></label></div></div>
+<div class="table-wrap hide-qoq" id="scroll" tabindex="0" role="region" aria-label="财务数据表，可横向滚动"><table id="table"></table></div><div class="legend"><span class="difference-key">累计值与单季合计有差异</span><span class="zero">零值／零基数</span><span>—：查看具体缺因</span><span class="delta">格内小字为同比／环比</span></div><p class="sub">†及黄色底纹表示缺失或限制。点击数值查看公式、来源及已作处理；已核部分不代表完整值或上下界。</p><footer id="footer"></footer>
 <div class="chart-picker"><label for="trend">趋势科目</label><select id="trend"></select></div><section class="charts" id="charts" aria-label="趋势图"></section></main></div>
 <dialog id="detail"><header><h2 id="detail-title">数据依据</h2><button id="close" aria-label="关闭依据">关闭</button></header><div id="body"></div></dialog>
 <script>
@@ -54,13 +61,97 @@
  }
  let page=data.request.modules[0], chartRow;
  function options(select,items){select.replaceChildren();for(const [v,t] of items){let o=el('option',t);o.value=v;select.append(o)}}
- function currentPeriods(){return data.periods_by_mode?.[$('mode').value]||data.periods}
+ const seriesIndex=new Map();
+ for(const s of (data.series||[])){const key=[s.metric,s.start||'',s.end||'',s.version||'',s.variant||'original'].join('|');if(!seriesIndex.has(key))seriesIndex.set(key,s)}
+ function rowVariant(row){return row.variant||row.id?.split('|')[2]||(/nongaap_base/.test(row.label||'')?'nongaap_base':'original')}
+ function fyStartOf(p){if(!p?.start)return null;if('fiscal_start' in p)return p.fiscal_start;return prevEnd(p.start,(Number(p.slot||1)-1)*3)}
+ function cumulativeRefForSpan(row,start,end){
+  if(!start||!end)return null;
+  const variant=rowVariant(row);
+  const native=row.values?.native?.[[start,end,variant].join('|')];
+  const ref=seriesIndex.get([row.metric,start,end,row.version,variant].join('|'))?.reference;
+  return native||ref||null;
+ }
+ function originTag(row,ref){
+  const full=data.cells[ref],c=full?.value==null?data.cells[full?.available?.metric]:full;
+  if(c?.value==null)return null;
+  const raw=c.origin==='source'&&!c.calculation;
+  const diff=cellNumber('ytd-check|'+row.version+'|'+ref);
+  const warn=diff!=null&&diff!==0;
+  const tag=el('span',(raw?'原生':'计算')+(warn?' · 有差异':''));
+  tag.className='origin'+(raw?'':' calc')+(warn?' diff':'');
+  tag.title=(raw?'公司直接披露':'由计算得出，点击数值查看公式')+(warn?'。与单季合计有差异，详见依据':'');
+  return tag;
+ }
+ function sourceHint(button,row,ref){
+  if($('mode').value!=='cumulative')return;
+  const tag=originTag(row,ref);if(!tag)return;
+  button.title=tag.textContent+' · '+tag.title;
+  button.setAttribute('aria-label',button.textContent+'，'+tag.textContent);
+  button.classList.toggle('has-difference',tag.classList.contains('diff'));
+ }
+ function cumulativeRef(row,p){const start=fyStartOf(p);if(!start||!p.end)return null;return cumulativeRefForSpan(row,start,p.end)}
+ function hasCumulative(row){return (data.periods_by_mode?.period||data.periods||[]).some(p=>cumulativeRef(row,p))}
+ function cumulativePeriods(){const base=data.periods_by_mode?.period||data.periods||[];return base.map(p=>({...p,label:p.label+' 累计'}))}
+ function currentPeriods(){const mode=$('mode').value;if(mode==='cumulative')return cumulativePeriods();return data.periods_by_mode?.[mode]||data.periods}
  function setPeriods(){const ps=currentPeriods();options($('start'),ps.map(p=>[p.end,p.label]));options($('end'),ps.map(p=>[p.end,p.label]));$('end').selectedIndex=ps.length-1;const n=Number($('count').value);$('start').selectedIndex=n?Math.max(0,ps.length-n):0;}
- function modes(){const available=new Set(data.pages[page].flatMap(r=>Object.keys(r.values)));const old=$('mode').value;const choices=[['period',data.request.frequency===2?'半年':'单季'],['ltm','LTM / 长期'],['point','时点'],['native','原披露期间'],...(data.pages[page].some(r=>r.values.yoy&&!r.values.period)?[['yoy','同比']]:[]),...(data.pages[page].some(r=>r.values.ltm_yoy&&!r.values.ltm)?[['ltm_yoy','LTM同比']]:[])].filter(([v])=>available.has(v));options($('mode'),choices);if(choices.some(([v])=>v===old))$('mode').value=old;setPeriods();modeButtons();}
+ const pageCache=new Map();
+ function pageView(name){
+  if(pageCache.has(name))return pageCache.get(name);
+  const rows=data.pages[name]||[],parsed=[],segNames={};
+  for(const r of rows){
+   const lab=r.label||'';let m=lab.match(/^分部(收入|毛利|经营收益)：(.*?)(?: · (占集团比重|利润率))?$/);
+   if(m){const category=m[1]==='经营收益'?'分部经营利润（亏损）':'分部'+m[1],seg=m[2],kind=m[3]==='占集团比重'?'share':m[3]==='利润率'?'margin':'main';const mm=(r.metric||'').match(/__segment_(.+?)(?:_share|_margin)?$/);const code=mm?mm[1]:seg;if(kind==='main'&&!segNames[code])segNames[code]=seg;parsed.push({row:r,category,code,segName:seg,kind});continue}
+   m=lab.match(/^(.*?) · (净利润|运营利润)（适用性待核）$/);
+   if(m){parsed.push({row:r,category:m[2]+'（适用性待核）',code:m[1],segName:null,kind:'main'});continue}
+   parsed.push({row:r,category:null,kind:'other'});
+  }
+  for(const x of parsed)if(x.segName==null)x.segName=segNames[x.code]||x.code;
+  // Check the entire delivery, independent of the selected date range. Zero counts.
+  const hasAmount=r=>Object.values(r.values).some(cols=>Object.values(cols).some(ref=>cellNumber(ref)!==null));
+  const categories=[...new Set(parsed.filter(x=>x.category&&x.kind==='main'&&hasAmount(x.row)).map(x=>x.category))];
+  if(!categories.length){const info={rows:parsed.filter(x=>!x.category).map(x=>x.row),categories:[],catRows:new Map()};pageCache.set(name,info);return info}
+  const byCat=new Map();
+  for(const x of parsed){if(!x.category)continue;if(!byCat.has(x.category))byCat.set(x.category,new Map());const segs=byCat.get(x.category);if(!segs.has(x.code))segs.set(x.code,{name:x.segName,main:null,margin:null,share:null});const e=segs.get(x.code);if(x.kind==='main')e.main=x.row;else if(x.kind==='margin')e.margin=x.row;else if(x.kind==='share')e.share=x.row}
+  const catRows=new Map();
+  for(const cat of categories){const out=[];for(const e of byCat.get(cat).values()){if(!e.main||!hasAmount(e.main))continue;out.push({...e.main,label:e.name,_share:e.share||null,_category:cat});if(e.margin)out.push({...e.margin,label:e.name+' · 利润率',_category:cat})}catRows.set(cat,out)}
+  const info={rows:catRows.get(categories[0])||rows,categories,catRows};pageCache.set(name,info);return info;
+ }
+ // Only reuse identified revenue rows included in this delivery.
+ const regionMetrics={'01810':['company.mainland','company.overseas']};
+ const regionRows=(data.pages['主要经营指标']||[]).filter(r=>
+   (regionMetrics[data.company]?.includes(r.metric)||r.group==='分地区收入'&&r.label.endsWith('收入'))&&
+   Object.values(r.values).some(view=>Object.values(view).some(ref=>cellNumber(ref)!==null))
+ ).map(r=>({...r,group:null,label:r.label.replace(/收入$/,'')}));
+ const dimension=$('segment-dimension'),metric=$('segment-metric');
+ let businessMetric='';
+ function byRegion(){return page==='分部业绩'&&regionRows.length&&dimension.value==='region'}
+ function pageRows(){
+  if(byRegion())return regionRows;
+  const info=pageView(page);
+  return info.catRows.get(metric.value)||info.rows
+ }
+ function syncSegmentPicker(){
+  const info=pageView(page);
+  dimension.hidden=page!=='分部业绩'||!regionRows.length;
+  dimension.options[0].disabled=!info.categories.length;
+  if(!dimension.hidden&&!info.categories.length)dimension.value='region';
+  const categories=byRegion()?['分部收入']:info.categories;
+  $('segment-picker').hidden=!categories.length;
+  metric.disabled=!!byRegion();
+  options(metric,categories.map(c=>[c,c]));
+  if(categories.includes(businessMetric))metric.value=businessMetric
+ }
+ dimension.onchange=()=>{
+  const range=[$('start').value,$('end').value];
+  syncSegmentPicker();modes(true);
+  $('start').value=range[0];$('end').value=range[1];draw(true)
+ };
+ function modes(keepMode=false){const rows=pageRows();const available=new Set(rows.flatMap(r=>Object.keys(r.values)));const old=$('mode').value;const cumulativeOk=data.request.frequency===4&&rows.some(hasCumulative);const choices=[['period',data.request.frequency===2?'半年':'单季'],...(cumulativeOk?[['cumulative','累积季报']]:[]),['ltm','LTM / 长期'],['point','时点'],['native','原披露期间'],...(rows.some(r=>r.values.yoy&&!r.values.period)?[['yoy','同比']]:[]),...(rows.some(r=>r.values.ltm_yoy&&!r.values.ltm)?[['ltm_yoy','LTM同比']]:[])].filter(([v])=>v==='cumulative'?cumulativeOk:available.has(v));if(keepMode&&old&&!choices.some(([v])=>v===old))choices.push([old,$('mode').selectedOptions[0].textContent]);options($('mode'),choices);if(choices.some(([v])=>v===old))$('mode').value=old;setPeriods();modeButtons();}
  function modeButtons(){$('modes').replaceChildren();for(const o of $('mode').options){const b=el('button',o.textContent);b.classList.toggle('active',o.value===$('mode').value);b.onclick=()=>{$('mode').value=o.value;setPeriods();modeButtons();draw(true)};$('modes').append(b)}}
- modes();
- for(const [i,name] of data.request.modules.entries()){let b=el('button');b.dataset.page=name;b.append(el('small',String(i+1).padStart(2,'0')),document.createTextNode(name));b.onclick=()=>{page=name;modes();draw(true)};$('nav').append(b)}
- function viewRow(row,view){return {...row,...row.view_formats?.[view]}}
+ syncSegmentPicker();modes();
+ for(const [i,name] of data.request.modules.entries()){let b=el('button');b.dataset.page=name;b.append(el('small',String(i+1).padStart(2,'0')),document.createTextNode(name));b.onclick=()=>{page=name;syncSegmentPicker();modes();draw(true)};$('nav').append(b)}
+ function viewRow(row,view){const vf=row.view_formats?.[view]||(view==='cumulative'?(row.view_formats?.native||row.view_formats?.period):null);return {...row,...vf}}
  const expanded = new Set();
  function disclosureText(row) {
   const d=row.disclosure;
@@ -69,7 +160,72 @@
   return '最后披露 '+d.last_disclosed+'，自 '+d.stopped_from+' 停止'+status+
    (d.replacement?'。替代指标 '+d.replacement:'')+'。'+d.basis+'（'+d.source_ids.join('、')+'）'
  }
- function shownRows(){const mode=$('mode').value,rows=data.pages[page].filter(r=>r.label.toLowerCase().includes($('search').value.toLowerCase())&&r.values[mode]);let out=[];for(const r of rows){out.push(viewRow(r,mode));const child=mode==='period'?'yoy':mode==='ltm'?'ltm_yoy':mode==='native'?'native_yoy':null;if(child&&r.values[child])out.push({...viewRow(r,child),label:r.label+(child==='ltm_yoy'?' · LTM 同比':' · 同比'),scale:'1',unit_label:'%',values:{[mode]:r.values[child]}})}return out}
+ function shownRows(){const mode=$('mode').value,q=$('search').value.toLowerCase();return pageRows().filter(r=>r.label.toLowerCase().includes(q)&&(mode==='cumulative'?hasCumulative(r):r.values[mode])).map(r=>viewRow(r,mode))}
+ function refFor(row,p){const mode=$('mode').value;return mode==='cumulative'?cumulativeRef(row,p):row.values[mode]?.[p.end]}
+ function prevEnd(end,months){if(!end||!/^\d{4}-\d{2}-\d{2}$/.test(end))return null;let [y,m,d]=end.split('-').map(Number);const dim0=new Date(Date.UTC(y,m,0)).getUTCDate(),monthEnd=d===dim0;m-=months;while(m<=0){m+=12;y-=1}const dim=new Date(Date.UTC(y,m,0)).getUTCDate();d=monthEnd?dim:Math.min(d,dim);return y+'-'+String(m).padStart(2,'0')+'-'+String(d).padStart(2,'0')}
+ function shiftSpan(start,end,months){return {start:start?prevEnd(start,months):null,end:prevEnd(end,months)}}
+ function cellNumber(ref){const c=data.cells[ref];if(!c||c.value==null)return null;const n=Number(c.value);return Number.isFinite(n)?n:null}
+ function seriesNumber(metric,start,end,version,variant){if(!start||!end)return null;for(const ver of [version,'reported']){for(const va of [variant||'original','original']){const s=seriesIndex.get([metric,start,end,ver||'reported',va].join('|'));if(s){const n=cellNumber(s.reference);if(n!=null)return n}}}return null}
+ function deltaFor(row,p,kind){
+  const mode=$('mode').value,end=p.end;
+  if(mode==='cumulative'){
+   if(kind==='qoq')return null;
+   const cur=cellNumber(cumulativeRef(row,p));
+   if(cur==null)return null;
+   const start=fyStartOf(p);
+   if(!start||!p.end)return null;
+   const prev=p.prior_ytd||shiftSpan(start,p.end,12);
+   const base=cellNumber(cumulativeRefForSpan(row,prev.start,prev.end));
+   if(base==null)return null;
+   if(base===0)return {ratio:null,label:'同比',kind:'yoy'};
+   return {ratio:(cur-base)/Math.abs(base),label:'同比',kind:'yoy'};
+  }
+  if(kind==='yoy'){
+   const view={period:'yoy',ltm:'ltm_yoy',native:'native_yoy'}[mode];
+   if(view&&row.values[view]&&row.values[view][end]){
+    const ref=row.values[view][end];
+    if(data.cells[ref]||ref)return {ref,label:'同比',kind:'yoy'};
+   }
+  }
+  const refs=row.values[mode];
+  if(!refs)return null;
+  const cur=cellNumber(refs[end]);
+  if(cur==null)return null;
+  const months=kind==='qoq'?3:12;
+  let base=null;
+  // LTM 列头的起止日期只代表末季。比较时直接用同一行的上期 LTM，
+  // 缺少完整窗口则留空，避免把单季金额当作滚动四季的基数。
+  if(mode!=='ltm'&&p.start&&p.end){
+   const prev=shiftSpan(p.start,p.end,months);
+   base=seriesNumber(row.metric,prev.start,prev.end,row.version,row.variant);
+  }
+  if(base==null){
+   const baseEnd=prevEnd(end,months);
+   if(baseEnd&&refs[baseEnd]!==undefined)base=cellNumber(refs[baseEnd]);
+  }
+  if(base==null)return null;
+  if(base===0)return {ratio:null,label:kind==='qoq'?'环比':'同比',kind:kind==='qoq'?'qoq':'yoy'};
+  return {ratio:(cur-base)/Math.abs(base),label:kind==='qoq'?'环比':'同比',kind:kind==='qoq'?'qoq':'yoy'};
+ }
+ function deltaNode(d){
+  const box=el('div');box.className='delta';box.dataset.kind=d.kind||'yoy';
+  const tag=el('span',d.label);tag.className='delta-label';box.append(tag);
+  if($('mode').value==='cumulative'&&d.ratio!=null)box.title='计算 · 与上年同期累计值比较';
+  let text='—';
+  if(d.ref){const c=data.cells[d.ref];if(c)text=format(c,{scale:'1',unit_label:''})||'—'}
+  else if(d.ratio!=null)text=(d.ratio*100).toLocaleString('zh-CN',{maximumFractionDigits:1})+'%';
+  box.append(el('span',text));return box;
+ }
+ function shareNode(row,p){
+  const share=row._share;if(!share)return null;
+  const mode=$('mode').value,ref=mode==='cumulative'?cumulativeRef(share,p):share.values?.[mode]?.[p.end];
+  if(!ref)return null;
+  const c=data.cells[ref];if(!c)return null;
+  const view=viewRow(share,mode),box=el('div');box.className='delta';box.dataset.kind='share';
+  const tag=el('span','占集团');tag.className='delta-label';box.append(tag);
+  const b=el('button',format(c,view)+(c.has_limitations?' †':''));b.className='number';b.title='占集团比重';
+  b.onclick=()=>detail(ref,share.label,view,p.end);box.append(b);sourceHint(b,share,ref);return box;
+ }
  function periods(){const ps=currentPeriods(),lo=$('start').selectedIndex,hi=$('end').selectedIndex;return ps.slice(Math.min(lo,hi),Math.max(lo,hi)+1)}
  function format(c,row){if(c.value===null){if(c.reason==='negative_base')return '负基数';if(c.reason==='zero_base')return '零基数';if(c.reason==='non_numeric')return c.detail.replace(/^保留原表达：/,'');if(c.reason==='reported_range')return c.detail;const known=c.available?.metric&&data.cells[c.available.metric];if(known?.value!=null)return format(known,row);return '—'}let n=Number(c.value);let scale=c.unit==='ratio'?0.01:Number(row.scale||1);return (n/scale).toLocaleString('zh-CN',{maximumFractionDigits:2})+(c.unit==='ratio'?'%':'')}
  const units={money:'百万元',ratio:'',shares:'股',days:'天',number:'',text:''};
@@ -195,6 +351,14 @@
  function detail(ref,label,row,end){if(row) detailFormat=row;const c=data.cells[ref];$('detail-title').textContent=label||names[ref]||c.label||'数值与依据';const body=$('body');body.replaceChildren();
   body.append(el('p',period(c.period)+(c.value==null?'':' · '+num(c.value,c.unit,c.currency)+' '+unit(c))));
   if(ref.startsWith('reported|')&&label?.includes('Normalized'))body.append(el('p','本期沿用原披露金额。'));
+  if(row&&$('mode').value==='cumulative'){
+   const tag=originTag(row,ref);if(tag)body.append(tag);
+   const key='ytd-check|'+row.version+'|'+ref,check=data.cells[key];
+   if(check?.value!=null){
+    const d=el('details');d.append(el('summary',Number(check.value)===0?'原生值与单季合计一致':'原生值减去单季合计为 '+check.value+' '+(check.currency||'')+'，保留原生值'));
+    disclosure(d,check,key);body.append(d);
+   }
+  }
   disclosure(body,c,ref);if(row&&end)nativeDetails(body,row,end);if(!$('detail').open)$('detail').showModal()}
  function nativeDetails(body,row,end){
   const entries=['native','native_yoy'].flatMap(mode=>Object.entries(row.values[mode]||{}).filter(([,ref])=>{
@@ -208,7 +372,11 @@
   }
   body.append(box);
  }
- function draw(reset=false){for(let b of $('nav').children)b.classList.toggle('active',b.dataset.page===page);$('title').textContent=page;document.title=(data.display_name||data.company)+' · '+page;$('page-number').textContent=String(data.request.modules.indexOf(page)+1).padStart(2,'0')+' / '+String(data.request.modules.length).padStart(2,'0');const rows=shownRows(),ps=periods();$('table').replaceChildren();let head=el('tr');head.append(el('th','指标 / 单位'));for(let p of ps)head.append(el('th',p.label));const thead=el('thead');thead.append(head);$('table').append(thead);
+ function draw(reset=false){for(let b of $('nav').children)b.classList.toggle('active',b.dataset.page===page);$('title').textContent=page;document.title=(data.display_name||data.company)+' · '+page;$('page-number').textContent=String(data.request.modules.indexOf(page)+1).padStart(2,'0')+' / '+String(data.request.modules.length).padStart(2,'0');const rows=shownRows(),ps=periods().slice().reverse();$('table').replaceChildren();let head=el('tr');head.append(el('th','指标 / 单位'));for(let p of ps)head.append(el('th',p.label));const thead=el('thead');thead.append(head);$('table').append(thead);
+  if(!rows.length&&!dimension.hidden){
+   const tr=el('tr'),td=el('td',$('search').value?'未找到匹配科目':'当前时间模式暂无数据，请切换时间模式');
+   td.colSpan=ps.length+1;tr.append(td);$('table').append(tr)
+  }
   let group=null;
   const historical=rows.filter(row=>row.disclosure?.historical);
   const visible=rows.filter(row=>!row.disclosure?.historical);
@@ -218,20 +386,39 @@
   for(let row of visible){
    if(!row){
     const tr=el('tr'),th=el('th'),space=el('td'),button=el('button','已停止披露（超过1年）'+(open?' ▾':' ▸'));
-    button.setAttribute('aria-expanded',String(open));
-    button.disabled=searching;
+    button.setAttribute('aria-expanded',String(open));button.disabled=searching;
     button.onclick=()=>{open?expanded.delete(page):expanded.add(page);draw()};
     space.colSpan=Math.max(1,ps.length);tr.className='group-row';th.append(button);tr.append(th,space);$('table').append(tr);
     if(!open)break;
     group=null;continue;
    }
-   if(row.group&&row.group!==group){const section=el('tr'),heading=el('th',row.group);heading.scope='row';section.className='group-row';section.append(heading);const fill=el('td');fill.colSpan=Math.max(1,ps.length);section.append(fill);$('table').append(section)}group=row.group;let tr=el('tr');const name=el('td');const label=el('span',row.label),unit=el('span',row.unit_label||'');label.className='metric';unit.className='unit';name.append(label,unit);
+   if(row.group&&row.group!==group){const section=el('tr'),heading=el('th',row.group);heading.scope='row';section.className='group-row';section.append(heading);const fill=el('td');fill.colSpan=Math.max(1,ps.length);section.append(fill);$('table').append(section)}group=row.group;
+   let tr=el('tr');const name=el('td');const label=el('span',row.label),unit=el('span',row.unit_label||'');label.className='metric';unit.className='unit';name.append(label,unit);
    if(row.disclosure)name.append(el('small',disclosureText(row)));
-   if(!Object.keys(row.values[$('mode').value]).length&&row.values.native)name.append(el('small','见“原披露期间”'));
-   tr.append(name);for(let p of ps){let td=el('td'),ref=row.values[$('mode').value][p.end];if(!ref){const b=el('button','—');b.className='number';b.title='此列与本行没有对应的展示位置';b.onclick=()=>{$('detail-title').textContent=row.label;$('body').replaceChildren(el('p',p.label+' · 此列没有本行的结果引用。'));nativeDetails($('body'),row,p.end);$('detail').showModal()};td.append(b)}else{let c=data.cells[ref],b=el('button',format(c,row)+(c.has_limitations?' †':''));b.className='number';b.onclick=()=>detail(ref,row.label,row,p.end);td.append(b);td.classList.toggle('limited',!!c.has_limitations||(c.value===null&&!['negative_base','zero_base'].includes(c.reason)));const shown=c.value!==null?c:(data.cells[c.available?.metric]||c);td.classList.toggle('negative',shown.reason==='negative_base'||Number(shown.value)<0);td.classList.toggle('zero',shown.reason==='zero_base'||(shown.value!==null&&Number(shown.value)===0))}tr.append(td)}$('table').append(tr)}
-  const baseRows=data.pages[page].filter(r=>r.label.toLowerCase().includes($('search').value.toLowerCase())&&r.values[$('mode').value]);options($('trend'),baseRows.map((r,i)=>[String(i),r.label]));chartRow=baseRows[0];charts();if(reset)$('scroll').scrollLeft=$('scroll').scrollWidth;
- }
- function charts(){$('charts').replaceChildren();if(!chartRow)return;const labels={period:data.request.frequency===2?'半年':'单季',ltm:'LTM / 长期',yoy:'同比',ltm_yoy:'LTM同比',native:'实际期间',native_yoy:'实际期间同比'};for(const view of ($('mode').value==='native'?['native','native_yoy']:['period','ltm','yoy','ltm_yoy'])){if(!chartRow.values[view])continue;const panel=el('div');panel.className='chart';const save=el('button','保存图片');save.className='chart-export';const title=el('h2');title.className='chart-title';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 1000 300');svg.setAttribute('role','img');svg.setAttribute('aria-label',chartRow.label+' · '+labels[view]);const note=el('small');note.className='chart-notes';panel.append(save,title,svg,note);$('charts').append(panel);const row=viewRow(chartRow,view);chart(panel,row,view,labels[view]);save.onclick=()=>exportChart(panel)}}
+   if($('mode').value!=='cumulative'&&!Object.keys(row.values[$('mode').value]||{}).length&&row.values.native)name.append(el('small','见“原披露期间”'));
+   tr.append(name);
+   for(let p of ps){
+    let td=el('td'),ref=refFor(row,p);
+    if(!ref){
+     const b=el('button','—');b.className='number';b.title=$('mode').value==='cumulative'?'此列与本行没有对应的累计结果引用':'此列与本行没有对应的展示位置';
+     b.onclick=()=>{$('detail-title').textContent=row.label;$('body').replaceChildren(el('p',p.label+' · 此列没有本行的结果引用。'));nativeDetails($('body'),row,p.end);$('detail').showModal()};
+     td.append(b);
+    }else{
+     let c=data.cells[ref],b=el('button',format(c,row)+(c.has_limitations?' †':''));b.className='number';b.onclick=()=>detail(ref,row.label,row,p.end);td.append(b);
+     sourceHint(b,row,ref);
+     td.classList.toggle('limited',!!c.has_limitations||(c.value===null&&!['negative_base','zero_base'].includes(c.reason)));
+     const shown=c.value!==null?c:(data.cells[c.available?.metric]||c);
+     td.classList.toggle('zero',shown.reason==='zero_base'||(shown.value!==null&&Number(shown.value)===0));
+    }
+    try{const dy=deltaFor(row,p,'yoy');if(dy)td.append(deltaNode(dy));const dq=deltaFor(row,p,'qoq');if(dq)td.append(deltaNode(dq));const sh=shareNode(row,p);if(sh)td.append(sh)}catch(e){}
+    tr.append(td);
+   }
+   $('table').append(tr);
+   }
+   const mode=$('mode').value,q=$('search').value.toLowerCase();
+   const baseRows=pageRows().filter(r=>r.label.toLowerCase().includes(q)&&(mode==='cumulative'?hasCumulative(r):r.values[mode]));options($('trend'),baseRows.map((r,i)=>[String(i),r.label]));chartRow=baseRows[0];charts();if(reset)$('scroll').scrollLeft=0;syncDeltaToggles();
+   }
+ function charts(){$('charts').replaceChildren();if(!chartRow)return;const mode=$('mode').value;const labels={period:data.request.frequency===2?'半年':'单季',cumulative:'累积季报',ltm:'LTM / 长期',yoy:'同比',ltm_yoy:'LTM同比',native:'实际期间',native_yoy:'实际期间同比'};const views=mode==='cumulative'?['cumulative']:mode==='native'?['native','native_yoy']:['period','ltm','yoy','ltm_yoy'];for(const view of views){if(view!=='cumulative'&&!chartRow.values[view])continue;const panel=el('div');panel.className='chart';const save=el('button','保存图片');save.className='chart-export';const title=el('h2');title.className='chart-title';const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');svg.setAttribute('viewBox','0 0 1000 300');svg.setAttribute('role','img');svg.setAttribute('aria-label',chartRow.label+' · '+labels[view]);const note=el('small');note.className='chart-notes';panel.append(save,title,svg,note);$('charts').append(panel);const row=viewRow(chartRow,view);chart(panel,row,view,labels[view]);save.onclick=()=>exportChart(panel)}}
  function chartTicks(ps,width){
   if(!ps.length)return [];
   const slots=Math.max(1,Math.floor(width/100));
@@ -245,7 +432,7 @@
   years.forEach((y,i)=>{if(y!=null&&y%step===0)ticks.push(i)});
   return ticks.length?ticks:[ps.length-1];
  }
- function chart(panel,row,view,label){const svg=panel.querySelector('svg');const get=id=>panel.querySelector('.'+id);const ps=periods();const points=ps.map(p=>{const full=data.cells[row.values[view][p.end]];return full?.value!=null?full:data.cells[full?.available?.metric]});const vals=points.map(c=>c?.value!=null?Number(c.value)/(c.unit==='ratio'?.01:Number(row.scale||1)):null);const valid=vals.filter(x=>x!==null);get('chart-title').textContent=row.label+' · '+label+' · '+(row.unit_label||'');if(!valid.length){get('chart-notes').textContent='本视图暂无完整点值，缺因及已核部分见表格。';return;}
+ function chart(panel,row,view,label){const svg=panel.querySelector('svg');const get=id=>panel.querySelector('.'+id);const ps=periods();const refAt=p=>view==='cumulative'?cumulativeRef(row,p):row.values[view]?.[p.end];const points=ps.map(p=>{const full=data.cells[refAt(p)];return full?.value!=null?full:data.cells[full?.available?.metric]});const vals=points.map(c=>c?.value!=null?Number(c.value)/(c.unit==='ratio'?.01:Number(row.scale||1)):null);const valid=vals.filter(x=>x!==null);get('chart-title').textContent=row.label+' · '+label+' · '+(row.unit_label||'');if(!valid.length){get('chart-notes').textContent='本视图暂无完整点值，缺因及已核部分见表格。';return;}
   let lo=Math.min(0,...valid),hi=Math.max(0,...valid);if(lo===hi)hi=lo+1;const svgText=(x,y,text)=>{let e=document.createElementNS(svg.namespaceURI,'text');e.setAttribute('x',x);e.setAttribute('y',y);e.setAttribute('font-size','18');e.textContent=text;svg.append(e)};
   for(let i=0;i<5;i++){let value=lo+(hi-lo)*i/4,y=255-i*55;svgText(3,y,value.toLocaleString('zh-CN',{maximumFractionDigits:1}));let grid=document.createElementNS(svg.namespaceURI,'line');grid.setAttribute('x1','110');grid.setAttribute('x2','955');grid.setAttribute('y1',y);grid.setAttribute('y2',y);grid.setAttribute('stroke','#e3e9ed');svg.append(grid)}
   for(const i of chartTicks(ps,svg.getBoundingClientRect().width)){
@@ -262,16 +449,24 @@
    const line=document.createElementNS(svg.namespaceURI,'path');line.setAttribute('d',path);line.setAttribute('fill','none');line.setAttribute('stroke',part?'#855e23':'#126953');line.setAttribute('stroke-width','2');
    svg.append(line);
   }
-  vals.forEach((v,i)=>{if(v===null)return;let dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('cx',110+i*845/Math.max(1,vals.length-1));dot.setAttribute('cy',255-(v-lo)*220/(hi-lo));dot.setAttribute('r','3');dot.setAttribute('fill',partial[i]?'#855e23':v<0?'#a3355a':'#126947');svg.append(dot)});
-  const limited=ps.filter(p=>data.cells[row.values[view][p.end]]?.has_limitations).map(p=>p.label);
-  const windows=[...new Set(ps.map(p=>data.cells[row.values[view][p.end]]?.period?.window_years).filter(Boolean))];
-  const reasons=[...new Set(ps.flatMap(p=>limits(row.values[view][p.end])).filter(t=>!/(正式Normalize包SHA|同实际槽另有自有判断候选|必要输入尚无完整点值)/.test(t)).map(t=>t.replace(/^adjustment_[^：]+：/,'')))];
-  const horizons=[...new Set(ps.map(p=>data.cells[row.values[view][p.end]]?.calculation?.years).filter(Boolean))];
-  get('chart-notes').textContent=disclosureText(row)+`${ps[0]?.label||''}—${ps.at(-1)?.label||''}；${horizons.length?'相隔 '+horizons.join('/')+' 年的LTM端点；':windows.length?'实际窗口 '+windows.join('/')+' 年；':''}${partial.some((p,i)=>p&&vals[i]!==null)?'棕色曲线表示按已核部分计算的结果。':''}图线在缺值处断开。${limited.length?'含限制 '+limited.length+' 期（'+limited[0]+'—'+limited.at(-1)+'），逐期见表格。':''}金额、口径及逐项依据可点击表格查阅。`+(reasons.length?' 具体限制：'+reasons.slice(0,4).join('；')+(reasons.length>4?'；其余逐项见数值说明。':''):'');
+  vals.forEach((v,i)=>{if(v===null)return;let dot=document.createElementNS(svg.namespaceURI,'circle');dot.setAttribute('cx',110+i*845/Math.max(1,vals.length-1));dot.setAttribute('cy',255-(v-lo)*220/(hi-lo));dot.setAttribute('r','3');dot.setAttribute('fill',partial[i]?'#855e23':v<0?'#a3355a':'#126947');if(view==='cumulative'){
+   const source=originTag(row,refAt(ps[i]));
+   const title=document.createElementNS(svg.namespaceURI,'title');
+   title.textContent=ps[i].label+' · '+(source?.textContent||'')+' · '+format(points[i],row);
+   dot.append(title);
+   if(source?.classList.contains('calc')){dot.setAttribute('r','5');dot.setAttribute('stroke','#294d89');dot.setAttribute('stroke-width','2');dot.setAttribute('fill','white')}
+  }
+  svg.append(dot)});
+  const limited=ps.filter(p=>data.cells[refAt(p)]?.has_limitations).map(p=>p.label);
+  const windows=[...new Set(ps.map(p=>data.cells[refAt(p)]?.period?.window_years).filter(Boolean))];
+  const reasons=[...new Set(ps.flatMap(p=>limits(refAt(p))).filter(t=>!/(正式Normalize包SHA|同实际槽另有自有判断候选|必要输入尚无完整点值)/.test(t)).map(t=>t.replace(/^adjustment_[^：]+：/,'')))];
+  const horizons=[...new Set(ps.map(p=>data.cells[refAt(p)]?.calculation?.years).filter(Boolean))];
+  get('chart-notes').textContent=(view==='cumulative'?'实心点为原生值，空心点为计算值。':'')+disclosureText(row)+`${ps[0]?.label||''}—${ps.at(-1)?.label||''}；${horizons.length?'相隔 '+horizons.join('/')+' 年的LTM端点；':windows.length?'实际窗口 '+windows.join('/')+' 年；':''}${partial.some((p,i)=>p&&vals[i]!==null)?'棕色曲线表示按已核部分计算的结果。':''}图线在缺值处断开。${limited.length?'含限制 '+limited.length+' 期（'+limited[0]+'—'+limited.at(-1)+'），逐期见表格。':''}金额、口径及逐项依据可点击表格查阅。`+(reasons.length?' 具体限制：'+reasons.slice(0,4).join('；')+(reasons.length>4?'；其余逐项见数值说明。':''):'');
 
  }
- $('trend').onchange=()=>{chartRow=data.pages[page].filter(r=>r.label.toLowerCase().includes($('search').value.toLowerCase())&&r.values[$('mode').value])[Number($('trend').value)];charts()};$('count').onchange=()=>{setPeriods();draw(true)};
- for(let id of ['search','start','end'])$(id).oninput=()=>draw(id!=='search');$('mode').onchange=()=>{setPeriods();modeButtons();draw(true)};$('close').onclick=()=>$('detail').close();
+ $('trend').onchange=()=>{const mode=$('mode').value,q=$('search').value.toLowerCase();chartRow=pageRows().filter(r=>r.label.toLowerCase().includes(q)&&(mode==='cumulative'?hasCumulative(r):r.values[mode]))[Number($('trend').value)];charts()};$('count').onchange=()=>{setPeriods();draw(true)};
+ for(let id of ['search','start','end'])$(id).oninput=()=>draw(id!=='search');$('mode').onchange=()=>{setPeriods();modeButtons();draw(true)};$('segment-metric').onchange=()=>{businessMetric=metric.value;modes();draw(true)};function syncDeltaToggles(){$('scroll').classList.toggle('hide-yoy',!$('show-yoy').checked);$('scroll').classList.toggle('hide-qoq',!$('show-qoq').checked);$('show-qoq').disabled=$('mode').value==='cumulative'}
+ $('show-yoy').onchange=syncDeltaToggles;$('show-qoq').onchange=syncDeltaToggles;$('show-yoy').onclick=syncDeltaToggles;$('show-qoq').onclick=syncDeltaToggles;syncDeltaToggles();$('close').onclick=()=>$('detail').close();
  function exportChart(panel){let copy=panel.querySelector('svg').cloneNode(true);const text=panel.querySelector('.chart-title').textContent+'；'+panel.querySelector('.chart-notes').textContent;
   const lines=text.match(/.{1,70}/gu)||[];copy.setAttribute('viewBox',`0 0 1000 ${310+lines.length*20}`);
   copy.setAttribute('width','1000');copy.setAttribute('height',String(310+lines.length*20));

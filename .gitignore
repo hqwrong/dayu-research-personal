@@ -36,6 +36,7 @@
 
 # 本机自选股、通知设置及各公司展示配置。
 /config/portfolio/
+/config/companies/
 /config/watchlist.json
 /config/schedule/news_notifications.json
 /config/finance_display/*.mapping.json

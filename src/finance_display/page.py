@@ -57,6 +57,23 @@ def _delivery(value, modules):
             for view, refs in row['values'].items():
                 roots.update(refs.values())
                 by_mode.setdefault('native' if view == 'native_yoy' else view, set()).update(refs)
+    if modules and request.get('frequency') == 4:
+        # Preserve only the selected rows' current and comparison YTD inputs.
+        targets = {(r['metric'], r['version']) for rows in pages.values() for r in rows}
+        spans = set()
+        for p in value['periods_by_mode'].get('period', []):
+            if p.get('fiscal_start'):
+                spans.add((p['fiscal_start'], p['end']))
+                prior = p.get('prior_ytd') or {}
+                spans.add((prior.get('start'), prior.get('end')))
+        for item in value['series']:
+            if ((item['metric'], item['version']) in targets
+                    and (item['start'], item['end']) in spans):
+                ref = item['reference']
+                roots.add(ref)
+                check = 'ytd-check|' + item['version'] + '|' + ref
+                if check in table.cells:
+                    roots.add(check)
     keys = table.reachable(roots)
     cells = {k: c for k, c in table.cells.items() if k in keys}
     evidence = {key: table.evidence[key] for c in cells.values()
