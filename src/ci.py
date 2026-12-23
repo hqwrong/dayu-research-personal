@@ -44,7 +44,7 @@ def check_core():
     ))
     run("-m", "unittest", "discover", "-s", "src/finance_display/tests", "-t", ".")
     run("-m", "unittest", "discover", "-s", "src/website/tests", "-t", ".")
-    for directory in ("tasks/financial_reports", "tasks/watchlist_news", "tasks/scheduler",
+    for directory in ("model_eval", "tasks/financial_reports", "tasks/watchlist_news", "tasks/scheduler",
                       "tasks/patrol", "notifications", "web_transcript"):
         run("-m", "unittest", "discover", "-s", f"src/{directory}/tests")
 

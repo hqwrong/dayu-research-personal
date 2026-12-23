@@ -1,0 +1,253 @@
+{
+  "evaluation_id": "decomp-eval-v2",
+  "created_at": "2026-12-22",
+  "levels": [
+    "L1",
+    "L2",
+    "L3",
+    "L4"
+  ],
+  "task_contract": "task.md",
+  "checklist": "checklist.md",
+  "answer_key": "answer_key.json",
+  "sources": [
+    {
+      "source_id": "cmb_2024_fy",
+      "path": "sources/cmb_2024_fy.md",
+      "company": "招商银行",
+      "ticker": "600036.SH",
+      "period": "FY2024",
+      "filing": "2024年年度报告（A股）",
+      "source_url": "http://static.cninfo.com.cn/finalpage/2025-03-26/1222895154.PDF",
+      "sha256": "d91b6cc63b1b12bbae8579bd27a22c2252ad8ab9382cfc6e08518b00cf8c5aa3",
+      "bytes": 30649
+    },
+    {
+      "source_id": "yumc_2024_10k",
+      "path": "sources/yumc_2024_10k.md",
+      "company": "Yum China Holdings, Inc.",
+      "ticker": "YUMC",
+      "period": "FY2024",
+      "filing": "FY2024 Form 10-K",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1673358/000095017025029134/yumc-20241231.htm",
+      "sha256": "faff405203288c03f51d20cf63ccf030947bb74ca69793fe1a261766262471ea",
+      "bytes": 21385
+    },
+    {
+      "source_id": "midea_2024_fy",
+      "path": "sources/midea_2024_fy.md",
+      "company": "美的集团",
+      "ticker": "000333.SZ",
+      "period": "FY2024",
+      "filing": "2024年年度报告（A股）",
+      "source_url": "http://static.cninfo.com.cn/finalpage/2025-03-29/1222951181.PDF",
+      "sha256": "8a8416efc9f0b40739caad26f7b7f81d34e194a10f49459109304bf01ee5effc",
+      "bytes": 21831
+    },
+    {
+      "source_id": "amzn_2025_10k",
+      "path": "sources/amzn_2025_10k.md",
+      "company": "Amazon.com, Inc.",
+      "ticker": "AMZN",
+      "period": "FY2025",
+      "filing": "FY2025 Form 10-K (Item 7, Item 8, Notes 1/4/5/6/9/10 & Item 9/9A excerpts)",
+      "pdf_pages": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        30,
+        31,
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38,
+        39,
+        40,
+        41,
+        42,
+        43,
+        44,
+        55,
+        56,
+        57,
+        58,
+        65,
+        66,
+        67,
+        68,
+        69,
+        70,
+        71,
+        72
+      ],
+      "sha256": "9fa19b6ae99851d66ea24cafc2a574ae0ffce928b746d94726663f32ac9ef202",
+      "bytes": 119438
+    },
+    {
+      "source_id": "shenhua_2025fy_2024q3",
+      "path": "sources/shenhua_2025fy_2024q3.md",
+      "company": "中国神华",
+      "ticker": "601088.SH",
+      "period": "FY2025 + FY2024Q3",
+      "filing": "2025年年度报告（A股）与2024年第三季度报告组合包",
+      "sha256": "79f7c6183bc7e0a082417946f93438f2811edb8f19789ba943512edea6c48662",
+      "bytes": 80613
+    },
+    {
+      "source_id": "tencent_2025_fy",
+      "path": "sources/tencent_2025_fy.md",
+      "company": "腾讯控股",
+      "ticker": "00700.HK",
+      "period": "FY2025",
+      "filing": "2025年年度报告（HKEX官方繁体）",
+      "pdf_pages": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        130,
+        131,
+        132,
+        133,
+        134,
+        135,
+        136,
+        137,
+        138,
+        139,
+        140,
+        141,
+        195,
+        196,
+        197,
+        198,
+        199,
+        200,
+        201,
+        202,
+        203,
+        204,
+        205,
+        206,
+        207,
+        208,
+        209
+      ],
+      "sha256": "2e2936646c7adc832c38a7d889819aeef13124ee17e3f3fb02b7c56831b828ed",
+      "bytes": 77246
+    }
+  ],
+  "cases": [
+    {
+      "case_id": "D-L1-01",
+      "level": "L1",
+      "source_id": "cmb_2024_fy",
+      "source_file": "cmb_2024_fy.md",
+      "title": "招行 2024 贷款损失准备会计范围与监管指标"
+    },
+    {
+      "case_id": "D-L1-02",
+      "level": "L1",
+      "source_id": "yumc_2024_10k",
+      "source_file": "yumc_2024_10k.md",
+      "title": "Yum China 2024 GAAP 营业利润至餐厅利润桥接"
+    },
+    {
+      "case_id": "D-L1-03",
+      "level": "L1",
+      "source_id": "midea_2024_fy",
+      "source_file": "midea_2024_fy.md",
+      "title": "美的 2024 存货减值损益（仅计提与转回）"
+    },
+    {
+      "case_id": "D-L2-01",
+      "level": "L2",
+      "source_id": "amzn_2025_10k",
+      "source_file": "amzn_2025_10k.md",
+      "title": "Amazon 2025 与 2024 三口径自由现金流及融资租赁穿透"
+    },
+    {
+      "case_id": "D-L2-02",
+      "level": "L2",
+      "source_id": "shenhua_2025fy_2024q3",
+      "source_file": "shenhua_2025fy_2024q3.md",
+      "title": "中国神华 2025 境内外准则差异、扣非调节与负营业外支出核对"
+    },
+    {
+      "case_id": "D-L2-03",
+      "level": "L2",
+      "source_id": "amzn_2025_10k",
+      "source_file": "amzn_2025_10k.md",
+      "title": "Amazon 2025 分部资本开支强度与折旧口径穿透"
+    },
+    {
+      "case_id": "D-L3-01",
+      "level": "L3",
+      "source_id": "shenhua_2025fy_2024q3",
+      "source_file": "shenhua_2025fy_2024q3.md",
+      "title": "中国神华 2024Q4（重述后）单季营收与归母净利润重建"
+    },
+    {
+      "case_id": "D-L3-02",
+      "level": "L3",
+      "source_id": "tencent_2025_fy",
+      "source_file": "tencent_2025_fy.md",
+      "title": "腾讯 2025 与 2024 IFRS 稀释 EPS 分子扣减与 Non-IFRS 稀释 EPS 差异穿透"
+    },
+    {
+      "case_id": "D-L3-03",
+      "level": "L3",
+      "source_id": "yumc_2024_10k",
+      "source_file": "yumc_2024_10k.md",
+      "title": "Yum China 2024 系统销售增长精确归因"
+    },
+    {
+      "case_id": "D-L4-01",
+      "level": "L4",
+      "source_id": "midea_2024_fy",
+      "source_file": "midea_2024_fy.md",
+      "title": "美的 2024 存货跌价准备计提与转回净减值损失严格数学区间"
+    },
+    {
+      "case_id": "D-L4-02",
+      "level": "L4",
+      "source_id": "tencent_2025_fy",
+      "source_file": "tencent_2025_fy.md",
+      "title": "腾讯 2025 Non-IFRS 调节的少数股东（NCI）逐项穿透与联营调整占比"
+    },
+    {
+      "case_id": "D-L4-03",
+      "level": "L4",
+      "source_id": "amzn_2025_10k",
+      "source_file": "amzn_2025_10k.md",
+      "title": "Amazon 2025 AWS 分部与非 AWS 两分部独立自由现金流重建"
+    }
+  ]
+}

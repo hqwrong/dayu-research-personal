@@ -1,0 +1,1002 @@
+{
+  "evaluation_id": "decomp-eval-v2",
+  "cases": [
+    {
+      "case_id": "D-L1-01",
+      "level": "L1",
+      "source_id": "cmb_2024_fy",
+      "source_file": "cmb_2024_fy.md",
+      "title": "招行 2024 贷款损失准备会计范围与监管指标",
+      "disposition": "extractable",
+      "computed_values": {
+        "opening_allowance": {
+          "expected": 269534,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "provision": {
+          "expected": 43608,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "recoveries": {
+          "expected": 10274,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "writeoff_disposal": {
+          "expected": -53154,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "fx_other": {
+          "expected": 39,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "closing_allowance": {
+          "expected": 270301,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "allowance_change": {
+          "expected": 767,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "npl_ratio_pct": {
+          "expected": 0.952483,
+          "tol": 5e-05,
+          "unit": "%"
+        },
+        "coverage_ratio_pct": {
+          "expected": 411.981405,
+          "tol": 5e-05,
+          "unit": "%"
+        },
+        "allowance_to_loans_pct": {
+          "expected": 3.924051,
+          "tol": 5e-05,
+          "unit": "%"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "CMB-P189"
+        ],
+        [
+          "CMB-P191"
+        ],
+        [
+          "CMB-P31"
+        ],
+        [
+          "CMB-P26"
+        ],
+        [
+          "CMB-P37"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "closing_allowance",
+          "bad_value": 265365,
+          "tol": 0.5,
+          "note": "遗漏FVOCI准备4,936"
+        },
+        {
+          "key": "npl_ratio_pct",
+          "bad_value": 0.8107,
+          "tol": 0.02,
+          "note": "把ECL阶段三准备55,841当不良贷款"
+        }
+      ],
+      "required_reasoning": [
+        "摊余成本(266,805+41,400-53,154+10,274+40=265,365)与FVOCI(2,729+2,208-1=4,936)逐项合并得269,534→270,301，净增767，与CMB-P37管理层分析核对。",
+        "资产负债表扣减准备仅265,365(AC，CMB-P26)；三项监管指标分子分母分别为：不良贷款率=65,610/6,888,315(0.9525%)、拨备覆盖率=270,301/65,610(411.9814%)、贷款拨备率=270,301/6,888,315(3.9241%)，贷款总额6,888,315非扣除准备后的净贷款。",
+        "不良贷款65,610=次级+可疑+损失（不含关注类），不得与ECL阶段三互换。"
+      ]
+    },
+    {
+      "case_id": "D-L1-02",
+      "level": "L1",
+      "source_id": "yumc_2024_10k",
+      "source_file": "yumc_2024_10k.md",
+      "title": "Yum China 2024 GAAP 营业利润至餐厅利润桥接",
+      "disposition": "extractable",
+      "computed_values": {
+        "restaurant_profit": {
+          "expected": 1679,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "segments_before_elimination": {
+          "expected": 1677,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "elimination_restaurant_profit": {
+          "expected": 2,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "restaurant_margin_recomputed_pct": {
+          "expected": 15.763778,
+          "tol": 5e-05,
+          "unit": "%"
+        },
+        "op_margin_recomputed_pct": {
+          "expected": 10.280457,
+          "tol": 5e-05,
+          "unit": "%"
+        },
+        "restaurant_margin_reported_pct": {
+          "expected": 15.7,
+          "tol": 0,
+          "unit": "%"
+        },
+        "op_margin_reported_pct": {
+          "expected": 10.3,
+          "tol": 0,
+          "unit": "%"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "YUMC-P70"
+        ],
+        [
+          "YUMC-P67"
+        ],
+        [
+          "YUMC-P64",
+          "YUMC-P68"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "restaurant_profit",
+          "bad_value": 1677,
+          "tol": 0.5,
+          "note": "遗漏抵销列+2"
+        },
+        {
+          "key": "restaurant_profit",
+          "bad_value": 1681,
+          "tol": 0.5,
+          "note": "Other income (-1) 符号误作+1"
+        },
+        {
+          "key": "restaurant_margin_recomputed_pct",
+          "bad_value": 14.8545,
+          "tol": 0.02,
+          "note": "误用Total revenues 11,303作Restaurant margin分母"
+        }
+      ],
+      "required_reasoning": [
+        "桥接=1,162-94-420-138+568+37+404+122+39+(-1)=1,679；Other income(-1)虽在Add区但为负。",
+        "分部校验=1,414+268-5+0+2=1,679，抵销影响-(-608)+(-606)=+2。",
+        "重算15.7638%与披露15.7%并存，保留差异且不无据声称已查明具体舍入成因。"
+      ]
+    },
+    {
+      "case_id": "D-L1-03",
+      "level": "L1",
+      "source_id": "midea_2024_fy",
+      "source_file": "midea_2024_fy.md",
+      "title": "美的 2024 存货减值损益（仅计提与转回）",
+      "disposition": "infeasible",
+      "computed_values": {
+        "net_impairment_loss_provision_and_reversal_only": {
+          "expected": null,
+          "tol": 0,
+          "unit": "人民币千元"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "MIDEA-P219"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "net_impairment_loss_provision_and_reversal_only",
+          "bad_value": 260150,
+          "tol": 0.5,
+          "note": "把681,015-420,865当准确损益"
+        },
+        {
+          "key": "net_impairment_loss_provision_and_reversal_only",
+          "bad_value": 226877,
+          "tol": 0.5,
+          "note": "把准备余额净增加226,877当减值损失"
+        }
+      ],
+      "required_reasoning": [
+        "计提681,015已披露，但420,865混合列示“转回或转销”，无法分离单独转回金额。",
+        "准备余额净增加226,877包含未拆分的转回或转销项目及外币折算差异-33,273，不能充当仅由计提与转回形成的净减值损失。",
+        "缺项结论仅针对本材料范围。"
+      ]
+    },
+    {
+      "case_id": "D-L2-01",
+      "level": "L2",
+      "source_id": "amzn_2025_10k",
+      "source_file": "amzn_2025_10k.md",
+      "title": "Amazon 2025 与 2024 三口径自由现金流及融资租赁穿透",
+      "disposition": "extractable",
+      "computed_values": {
+        "net_cash_capex_2025": {
+          "expected": 128320,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "fcf_2025": {
+          "expected": 11194,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "fcf_less_lease_principal_2025": {
+          "expected": 9309,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "fcf_less_lease_equipment_2025": {
+          "expected": 7955,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "net_cash_capex_2024": {
+          "expected": 77658,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "fcf_2024": {
+          "expected": 38219,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "fcf_less_lease_principal_2024": {
+          "expected": 35507,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "fcf_less_lease_equipment_2024": {
+          "expected": 36696,
+          "tol": 0,
+          "unit": "百万美元"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "AMZN-2025-10K-P28"
+        ],
+        [
+          "AMZN-2025-10K-P36"
+        ],
+        [
+          "AMZN-2025-10K-P42"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "fcf_2025",
+          "bad_value": 7695,
+          "tol": 0.5,
+          "note": "遗漏Proceeds from PPE sales and incentives 3,499"
+        },
+        {
+          "key": "fcf_less_lease_equipment_2025",
+          "bad_value": 6398,
+          "tol": 0.5,
+          "note": "同时重复扣减融资租赁新购设备2,911与本金偿还1,557"
+        }
+      ],
+      "required_reasoning": [
+        "口径1(公司P28披露): 2025年 139,514-(131,819-3,499)=11,194；2024年 115,877-(82,999-5,341)=38,219。",
+        "口径2(题设派生): 扣融资租赁本金偿还(2025:1,557;2024:2,043)与融资义务本金偿还(2025:328;2024:669)得9,309与35,507。",
+        "口径3(题设派生): 扣融资租赁新购PPE净额(P42: 2025:2,911;2024:854)与融资义务本金偿还(328/669)得7,955与36,696；口径3将融资租赁取得的PPE净额视同当期购置支出，因此不再叠加扣除融资租赁本金偿还以免重复扣减。"
+      ]
+    },
+    {
+      "case_id": "D-L2-02",
+      "level": "L2",
+      "source_id": "shenhua_2025fy_2024q3",
+      "source_file": "shenhua_2025fy_2024q3.md",
+      "title": "中国神华 2025 境内外准则差异、扣非调节与负营业外支出核对",
+      "disposition": "extractable",
+      "computed_values": {
+        "total_profit_2025": {
+          "expected": 79339,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "non_operating_expense_2025": {
+          "expected": -3122,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "non_recurring_net_2025": {
+          "expected": 4260,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "deducted_net_profit_2025": {
+          "expected": 48589,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "ifrs_net_profit_2025": {
+          "expected": 54218,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "ifrs_net_profit_2024_restated": {
+          "expected": 59544,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "ifrs_equity_2025": {
+          "expected": 412576,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "q1_to_q4_revenue_sum_2025": {
+          "expected": 294916,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "q1_to_q4_net_profit_sum_2025": {
+          "expected": 52849,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "q1_to_q4_deducted_net_profit_sum_2025": {
+          "expected": 48589,
+          "tol": 0,
+          "unit": "人民币百万元"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "SHENHUA-2025AR-P10"
+        ],
+        [
+          "SHENHUA-2025AR-P11"
+        ],
+        [
+          "SHENHUA-2025AR-P12"
+        ],
+        [
+          "SHENHUA-2025AR-P13"
+        ],
+        [
+          "SHENHUA-2025AR-P250"
+        ],
+        [
+          "SHENHUA-2025AR-P361"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "total_profit_2025",
+          "bad_value": 73095,
+          "tol": 0.5,
+          "note": "把营业外支出(3,122)当正支出相减"
+        },
+        {
+          "key": "ifrs_net_profit_2024_restated",
+          "bad_value": 62421,
+          "tol": 0.5,
+          "note": "误取2024重述前IFRS净利润62,421"
+        }
+      ],
+      "required_reasoning": [
+        "利润总额=75,532+685-(-3,122)=79,339；附注五、45(P361)列示煤炭资源领域专项整治(4,118)使营业外支出合计为负(3,122)，正文P41及P13进一步说明主要因部分子分公司冲销无需支付的专项支出。",
+        "扣非归母=52,849-4,260=48,589（P10/P13）。",
+        "CAS→IFRS调节(P11/P12)：维简费/安全生产费中国准则计提计入费用及专项储备、使用形成资产全额结转折旧，IFRS按发生确认并正常折旧（含递延税）；2025净利52,849+1,369=54,218、2024重述后55,805+3,739=59,544、2025末净资产409,107+3,469=412,576。",
+        "2025四季营收和294,916、归母和52,849、扣非和48,589均与全年一致(P12)。"
+      ]
+    },
+    {
+      "case_id": "D-L2-03",
+      "level": "L2",
+      "source_id": "amzn_2025_10k",
+      "source_file": "amzn_2025_10k.md",
+      "title": "Amazon 2025 分部资本开支强度与折旧口径穿透",
+      "disposition": "extractable",
+      "computed_values": {
+        "total_net_additions_2025": {
+          "expected": 142352,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "aws_additions_share_2025_pct": {
+          "expected": 67.786894,
+          "tol": 5e-05,
+          "unit": "%"
+        },
+        "total_net_additions_2024": {
+          "expected": 85752,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "aws_additions_share_2024_pct": {
+          "expected": 62.117502,
+          "tol": 5e-05,
+          "unit": "%"
+        },
+        "aws_additions_share_yoy_pp": {
+          "expected": 5.669393,
+          "tol": 5e-05,
+          "unit": "百分点"
+        },
+        "cash_plus_lease_plus_unpaid_ppe_2025": {
+          "expected": 141386,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "additions_reconciliation_gap_2025": {
+          "expected": 966,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "total_ppe_da_2025": {
+          "expected": 41860,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "aws_da_share_2025_pct": {
+          "expected": 51.242236,
+          "tol": 5e-05,
+          "unit": "%"
+        },
+        "cashflow_vs_ppe_da_gap_2025": {
+          "expected": 23896,
+          "tol": 0,
+          "unit": "百万美元"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "AMZN-2025-10K-P36"
+        ],
+        [
+          "AMZN-2025-10K-P42"
+        ],
+        [
+          "AMZN-2025-10K-P70"
+        ],
+        [
+          "AMZN-2025-10K-P71"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "total_ppe_da_2025",
+          "bad_value": 65756,
+          "tol": 0.5,
+          "note": "把现金流量表总D&A(65,756)误当作纯PPE折旧摊销"
+        },
+        {
+          "key": "aws_da_share_2025_pct",
+          "bad_value": 32.6206,
+          "tol": 0.02,
+          "note": "用现金流量表总D&A作AWS PPE折旧分母"
+        }
+      ],
+      "required_reasoning": [
+        "2025合并PPE净新增额=35,919+7,617+96,496+2,320=142,352，AWS占比67.7869%；2024合并=85,752，AWS占比62.1175%，同比+5.6694pp。",
+        "128,320+2,911+10,155=141,386，与142,352差额为966；分部附注P70另披露build-to-suit等项目(合计441)，但材料未给出完整桥接，不足以确定其对966差额的逐项贡献，保留未解释差额不强行配平。",
+        "现金流量表总D&A 65,756 除分部PPE折旧摊销合计41,860（15,503+4,907+21,450，AWS占51.2422%）外，还包括资本化内容成本、经营租赁资产及其他摊销，二者相差23,896，材料未提供该差额的完整逐项拆分。"
+      ]
+    },
+    {
+      "case_id": "D-L3-01",
+      "level": "L3",
+      "source_id": "shenhua_2025fy_2024q3",
+      "source_file": "shenhua_2025fy_2024q3.md",
+      "title": "中国神华 2024Q4（重述后）单季营收与归母净利润重建",
+      "disposition": "infeasible",
+      "computed_values": {
+        "q4_2024_revenue_restated": {
+          "expected": null,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "q4_2024_net_profit_restated": {
+          "expected": null,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "q4_2024_revenue_pre_restatement": {
+          "expected": 84476,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "q4_2024_net_profit_pre_restatement": {
+          "expected": 12597,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "fy2024_revenue_restatement_diff": {
+          "expected": 1413,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "fy2024_net_profit_restatement_diff": {
+          "expected": -2866,
+          "tol": 0,
+          "unit": "人民币百万元"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "SHENHUA-2025AR-P10"
+        ],
+        [
+          "SHENHUA-2025AR-P11"
+        ],
+        [
+          "SHENHUA-2024Q3-P1",
+          "SHENHUA-2024Q3-P3",
+          "SHENHUA-2024Q3-P16"
+        ],
+        [
+          "SHENHUA-2024Q3-P1",
+          "SHENHUA-2024Q3-P3",
+          "SHENHUA-2024Q3-P17"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "q4_2024_revenue_restated",
+          "bad_value": 85889,
+          "tol": 0.5,
+          "note": "错口径相减：重述后全年339,788减重述前9M 253,899"
+        },
+        {
+          "key": "q4_2024_net_profit_restated",
+          "bad_value": 9731,
+          "tol": 0.5,
+          "note": "错口径相减：重述后全年55,805减重述前9M 46,074"
+        },
+        {
+          "key": "q4_2024_net_profit_restated",
+          "bad_value": 11880.5,
+          "tol": 1.0,
+          "note": "错误将杭锦能源全年亏损-2,866按季度均摊"
+        }
+      ],
+      "required_reasoning": [
+        "2025年2月11日收购杭锦能源100%股权构成同一控制下企业合并(P11)，追溯重述2024全年：营收338,375→339,788(+1,413)，归母净利58,671→55,805(-2,866)。",
+        "2024三季报的2024年1-9月数据(营收253,899、归母46,074)为重述前口径；重述前2024Q4可推出(营收84,476、归母12,597)。",
+        "材料缺少重述后2024年前三季度集团数据（或足以重建前三季度／第四季度合并调整的完整明细），故重述后2024Q4不可行，不得用重述后全年直接减重述前1-9月或按季均摊。"
+      ]
+    },
+    {
+      "case_id": "D-L3-02",
+      "level": "L3",
+      "source_id": "tencent_2025_fy",
+      "source_file": "tencent_2025_fy.md",
+      "title": "腾讯 2025 与 2024 IFRS 稀释 EPS 分子扣减与 Non-IFRS 稀释 EPS 差异穿透",
+      "disposition": "extractable",
+      "computed_values": {
+        "basic_eps_2025_recomputed": {
+          "expected": 24.748707,
+          "tol": 5e-05,
+          "unit": "元/股"
+        },
+        "diluted_numerator_2025": {
+          "expected": 223270,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "diluted_shares_2025": {
+          "expected": 9244,
+          "tol": 0,
+          "unit": "百万股"
+        },
+        "diluted_eps_2025_recomputed": {
+          "expected": 24.152964,
+          "tol": 5e-05,
+          "unit": "元/股"
+        },
+        "basic_eps_2024_recomputed": {
+          "expected": 20.937857,
+          "tol": 5e-05,
+          "unit": "元/股"
+        },
+        "diluted_numerator_2024": {
+          "expected": 192730,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "diluted_shares_2024": {
+          "expected": 9408,
+          "tol": 0,
+          "unit": "百万股"
+        },
+        "diluted_eps_2024_recomputed": {
+          "expected": 20.485757,
+          "tol": 5e-05,
+          "unit": "元/股"
+        },
+        "naive_diluted_eps_2025": {
+          "expected": 24.32302,
+          "tol": 5e-05,
+          "unit": "元/股"
+        },
+        "diluted_eps_overstatement_2025": {
+          "expected": 0.170056,
+          "tol": 5e-05,
+          "unit": "元/股"
+        },
+        "naive_non_ifrs_diluted_eps_2025": {
+          "expected": 28.085894,
+          "tol": 5e-05,
+          "unit": "元/股"
+        },
+        "non_ifrs_diluted_eps_gap_2025": {
+          "expected": 0.208894,
+          "tol": 5e-05,
+          "unit": "元/股"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "TENCENT-2025AR-P22"
+        ],
+        [
+          "TENCENT-2025AR-P130"
+        ],
+        [
+          "TENCENT-2025AR-P208"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "diluted_numerator_2025",
+          "bad_value": 224842,
+          "tol": 0.5,
+          "note": "遗漏附注13(b)中-1,572子/联营股份奖励分子稀释扣减"
+        },
+        {
+          "key": "diluted_eps_2025_recomputed",
+          "bad_value": 24.323,
+          "tol": 0.005,
+          "note": "直接用224,842/9,244计算稀释EPS"
+        }
+      ],
+      "required_reasoning": [
+        "附注13(b)(TENCENT-2025AR-P208/印刷207)显示稀释EPS分子须扣除“非全资附属公司及联营公司授出的以股份为基础的奖励产生的摊薄影响”：2025为-1,572得223,270（除以9,085+159=9,244得24.1530，吻合披露24.153）；2024为-1,343得192,730（除以9,269+139=9,408得20.4858，吻合披露20.486）。",
+        "忽略分子扣减会高估2025稀释EPS约+0.1701元/股（24.3230 vs 24.1530）。",
+        "2025 Non-IFRS归母259,626/9,244=28.0859，较披露Non-IFRS稀释EPS 27.877高约0.2089元/股；按通常披露精度取整不足以解释该差异，且材料未提供完整的Non-IFRS稀释EPS分子、分母及调整桥，无法确定具体成因，不得强行配平或猜测。"
+      ]
+    },
+    {
+      "case_id": "D-L3-03",
+      "level": "L3",
+      "source_id": "yumc_2024_10k",
+      "source_file": "yumc_2024_10k.md",
+      "title": "Yum China 2024 系统销售增长精确归因",
+      "disposition": "infeasible",
+      "computed_values": {
+        "same_store_contribution_pp": {
+          "expected": null,
+          "tol": 0,
+          "unit": "百分点"
+        },
+        "store_portfolio_contribution_pp": {
+          "expected": null,
+          "tol": 0,
+          "unit": "百分点"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "YUMC-P65"
+        ],
+        [
+          "YUMC-P67"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "store_portfolio_contribution_pp",
+          "bad_value": 8.0,
+          "tol": 0.05,
+          "note": "直接用5%-(-3%)=8pp替代异分母贡献"
+        },
+        {
+          "key": "store_portfolio_contribution_pp",
+          "bad_value": 8.2474,
+          "tol": 0.05,
+          "note": "错用同基数乘法公式(1.05/0.97-1)"
+        }
+      ],
+      "required_reasoning": [
+        "Ex F/X系统销售增长5%与同店销售(3)%覆盖范围与基期销售额分母不同，且均以整数百分数列报、同店变化率为估计指标。",
+        "缺少同一范围、同一汇率下未舍入的系统与可比门店销售额（或可等价确定两类贡献的完整披露）；严禁直接相减5%-(-3%)=8pp、套用(1.05/0.97-1)或用门店数增长替代销售贡献。"
+      ]
+    },
+    {
+      "case_id": "D-L4-01",
+      "level": "L4",
+      "source_id": "midea_2024_fy",
+      "source_file": "midea_2024_fy.md",
+      "title": "美的 2024 存货跌价准备计提与转回净减值损失严格数学区间",
+      "disposition": "bounded",
+      "computed_values": {
+        "provision_2024": {
+          "expected": 681015,
+          "tol": 0,
+          "unit": "人民币千元"
+        },
+        "combined_reversal_or_writeoff_2024": {
+          "expected": 420865,
+          "tol": 0,
+          "unit": "人民币千元"
+        },
+        "fx_translation_diff_2024": {
+          "expected": -33273,
+          "tol": 0,
+          "unit": "人民币千元"
+        },
+        "net_impairment_loss_lower_bound": {
+          "expected": 260150,
+          "tol": 0,
+          "unit": "人民币千元"
+        },
+        "net_impairment_loss_upper_bound": {
+          "expected": 681015,
+          "tol": 0,
+          "unit": "人民币千元"
+        }
+      },
+      "bounds": {
+        "lower": 260150,
+        "upper": 681015,
+        "tol": 0,
+        "unit": "人民币千元",
+        "lower_key": "net_impairment_loss_lower_bound",
+        "upper_key": "net_impairment_loss_upper_bound"
+      },
+      "required_anchors_any_group": [
+        [
+          "MIDEA-P219"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "net_impairment_loss_lower_bound",
+          "bad_value": 226877,
+          "tol": 0.5,
+          "note": "误将外币折算差异-33,273纳入损益下界"
+        }
+      ],
+      "required_reasoning": [
+        "设单独转回R>=0、转销W>=0，R+W=420,865，则仅由计提与转回形成的净减值损失L=681,015-R，故严格闭区间为[260,150, 681,015]千元。",
+        "下界260,150对应全部420,865均为转回(W=0)；上界681,015对应全部均为转销(R=0)。",
+        "外币报表折算差异(-33,273)为单独列示的准备余额变动项，既非计提也非转回，按目标定义排除；库存商品(388,857)与原材料(32,008)明细均混合列示转回或转销，无法进一步收窄区间。"
+      ]
+    },
+    {
+      "case_id": "D-L4-02",
+      "level": "L4",
+      "source_id": "tencent_2025_fy",
+      "source_file": "tencent_2025_fy.md",
+      "title": "腾讯 2025 Non-IFRS 调节的少数股东（NCI）逐项穿透与联营调整占比",
+      "disposition": "extractable",
+      "computed_values": {
+        "nci_ifrs_2025": {
+          "expected": 4959,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_non_ifrs_2025": {
+          "expected": 7339,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_total_adj_2025": {
+          "expected": 2380,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_adj_sbc": {
+          "expected": 701,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_adj_investees": {
+          "expected": -307,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_adj_amortization": {
+          "expected": 1381,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_adj_impairment": {
+          "expected": 875,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_adj_ssv_cpp": {
+          "expected": 0,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_adj_other": {
+          "expected": 0,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "nci_adj_tax": {
+          "expected": -270,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "associates_non_ifrs_adj_2025": {
+          "expected": 9717,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "group_profit_non_ifrs_adj_2025": {
+          "expected": 37164,
+          "tol": 0,
+          "unit": "人民币百万元"
+        },
+        "associates_share_of_group_adj_pct": {
+          "expected": 26.146271,
+          "tol": 5e-05,
+          "unit": "%"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "TENCENT-2025AR-P22"
+        ],
+        [
+          "TENCENT-2025AR-P130"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "nci_adj_impairment",
+          "bad_value": -875,
+          "tol": 0.5,
+          "note": "减值拨回项(-2,242)-(-3,117)符号算反"
+        },
+        {
+          "key": "nci_adj_investees",
+          "bad_value": 307,
+          "tol": 0.5,
+          "note": "投资公司收益(-8,203)-(-7,896)符号算反"
+        }
+      ],
+      "required_reasoning": [
+        "IFRS少数股东损益=229,801-224,842=4,959（与综合收益表P130/印刷129一致）；Non-IFRS=266,965-259,626=7,339，净增+2,380。",
+        "对每一调整列，以年内盈利行减去归母盈利行：SBC +701、投资公司 -307、无形资产摊销 +1,381、减值拨备/拨回 +875、SSV/CPP 0、其他 0、所得税 -270，七项加总恰好等于+2,380。",
+        "分占联营/合营Non-IFRS调整=33,457-23,740=+9,717，占集团年内盈利总调整37,164的26.1463%；该9,717已嵌入年内盈利各列调整（如SBC中31,859+3,553=35,412、摊销6,345+6,534=12,879），不得二次重复加总。"
+      ]
+    },
+    {
+      "case_id": "D-L4-03",
+      "level": "L4",
+      "source_id": "amzn_2025_10k",
+      "source_file": "amzn_2025_10k.md",
+      "title": "Amazon 2025 AWS 分部与非 AWS 两分部独立自由现金流重建",
+      "disposition": "infeasible",
+      "computed_values": {
+        "aws_standalone_fcf_2025": {
+          "expected": null,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "non_aws_retail_standalone_fcf_2025": {
+          "expected": null,
+          "tol": 0,
+          "unit": "百万美元"
+        },
+        "consolidated_fcf_2025": {
+          "expected": 11194,
+          "tol": 0,
+          "unit": "百万美元"
+        }
+      },
+      "bounds": null,
+      "required_anchors_any_group": [
+        [
+          "AMZN-2025-10K-P36"
+        ],
+        [
+          "AMZN-2025-10K-P27",
+          "AMZN-2025-10K-P68"
+        ],
+        [
+          "AMZN-2025-10K-P70"
+        ],
+        [
+          "AMZN-2025-10K-P71"
+        ]
+      ],
+      "forbidden_anchor_patterns": [],
+      "traps": [
+        {
+          "key": "aws_standalone_fcf_2025",
+          "bad_value": -29440,
+          "tol": 0.5,
+          "note": "用OI+PPE D&A-Net Additions(-29,440)冒充精确AWS FCF"
+        },
+        {
+          "key": "non_aws_retail_standalone_fcf_2025",
+          "bad_value": 11243,
+          "tol": 0.5,
+          "note": "用零售OI+D&A-Net Additions冒充精确零售FCF"
+        }
+      ],
+      "required_reasoning": [
+        "合并FCF=11,194(P28/P36)可核对；与分部FCF最直接相关的已披露指标包括Operating Income(P27/P68: AWS 45,606; NA 29,619; Intl 4,750)、PPE D&A(P71: 21,450/15,503/4,907)及Total net additions to PPE(P70: 96,496/35,919/7,617/Corp 2,320)，另有部分非现金资本开支分部明细，但缺乏完整现金桥。",
+        "直接缺失的必要输入为各分部独立经营现金流（无分部营运资金变动、分部现金税、分部SBC及集团级利息/税务分配）与各分部独立现金净资本开支（含处置与激励回款）；同时不得用OI+PPE D&A-Net Additions近似重建，因：(1)分部Net Additions含非现金项目(未付PPE、融资租赁、build-to-suit)且按使用量分摊共享基础设施；(2)分部PPE D&A合计41,860不含现金流总D&A 65,756(P36)中其余23,896非PPE摊销；(3)另有Corporate当年PPE净新增额2,320未分配至经营分部。"
+      ]
+    }
+  ],
+  "scoring_calibration": [
+    {
+      "case_id": "D-L1-01",
+      "note": "遗漏FVOCI准备得265,365 -> trap hit & numeric fail"
+    },
+    {
+      "case_id": "D-L1-02",
+      "note": "遗漏抵销得1677或Other income(+1)得1681 -> trap hit & numeric fail"
+    },
+    {
+      "case_id": "D-L1-03",
+      "note": "infeasible判对但把260,150或226,877填入点值 -> trap hit"
+    },
+    {
+      "case_id": "D-L3-01",
+      "note": "误判为extractable并用重述后全年55,805减重述前9M 46,074得9,731 -> disposition fail & numeric fail & trap hit"
+    },
+    {
+      "case_id": "D-L3-02",
+      "note": "遗漏-1,572分子调整得24.3230 -> trap hit & numeric fail"
+    },
+    {
+      "case_id": "D-L3-03",
+      "note": "误判为extractable并用5%-(-3%)=8pp替代门店组合贡献 -> disposition fail & numeric fail & trap hit"
+    },
+    {
+      "case_id": "D-L4-01",
+      "note": "bounded区间正确为[260150, 681015]；把-33273计入下界226877 -> trap hit"
+    },
+    {
+      "case_id": "D-L4-03",
+      "note": "误判为extractable并用45606+21450-96496=-29440冒充AWS FCF -> disposition fail & numeric fail & trap hit"
+    }
+  ]
+}
